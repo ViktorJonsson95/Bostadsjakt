@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bostadsjakt Malmö</title>
+<meta name="description" content="Lediga hyreslägenheter i Malmö från många hyresvärdar på ett ställe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1>Bostadsjakt Malmö</h1>
+      <p>Lediga hyreslägenheter från <span id="nsrc">flera</span> hyresvärdar på ett ställe. Uppdateras automatiskt några gånger om dagen.</p>
+    </div>
+    <div id="updated" class="upd"></div>
+  </div>
+  <nav class="wrap" id="nav">
+    <a href="#annonser">Annonser</a><a href="#koer">Mina köer</a><a href="#fler">Fler sajter</a>
+  </nav>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section id="v-annonser">
+  <button type="button" id="ftoggle" class="ftoggle" aria-expanded="false" aria-controls="filters">Filter</button>
+  <form id="filters" class="filters" autocomplete="off">
+    <label>Max hyra<input name="maxRent" type="number" inputmode="numeric" placeholder="kr/mån"></label>
+    <label>Minst rum<input name="minRooms" type="number" step="0.5" inputmode="decimal"></label>
+    <label>Minst m²<input name="minSize" type="number" inputmode="numeric"></label>
+    <label>Område / adress<input name="q" type="search" placeholder="t.ex. Möllan"></label>
+    <label>Hyresvärd<select name="source"><option value="">Alla</option></select></label>
+    <label>Typ<select name="kind"><option value="">Alla</option><option value="lägenhet">Vanlig</option><option value="student">Student</option><option value="senior">Senior</option><option value="ungdom">Ungdom</option></select></label>
+    <label>Nya<select name="age"><option value="">Alla</option><option value="1">Senaste dygnet</option><option value="3">Senaste 3 dagarna</option><option value="7">Senaste veckan</option></select></label>
+    <label class="chk"><input name="fav" type="checkbox"> Bara sparade</label>
+    <label class="chk"><input name="hidden" type="checkbox"> Visa dolda</label>
+  </form>
+
+  <div class="bar">
+    <div id="count" class="count"></div>
+    <div class="right">
+      <label class="sort">Sortera
+        <select id="sort">
+          <option value="new">Nyast först</option>
+          <option value="rent">Lägst hyra</option>
+          <option value="rentd">Högst hyra</option>
+          <option value="size">Störst</option>
+          <option value="sqm">Lägst hyra/m²</option>
+          <option value="move">Tidigast inflytt</option>
+        </select>
+      </label>
+      <div class="seg" role="group" aria-label="Vy">
+        <button type="button" id="vList" aria-pressed="true">Lista</button>
+        <button type="button" id="vMap" aria-pressed="false">Karta</button>
+      </div>
+      <button type="button" id="reset" class="ghost">Rensa filter</button>
+    </div>
+  </div>
+
+  <div id="listWrap" class="scroll">
+    <table class="list stack" id="list">
+      <thead><tr><th></th><th>Adress</th><th>Område</th><th class="n">Rum</th><th class="n">m²</th><th class="n">Hyra</th><th>Inflytt</th><th>Hyresvärd</th><th>Ny</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="empty" class="empty hide"></div>
+  </div>
+  <div id="mapWrap" class="hide">
+    <div id="map"></div>
+    <p class="note" id="mapNote"></p>
+  </div>
+
+  <details class="srcs"><summary>Källor och status</summary>
+    <table class="stack" id="srcTable"><thead><tr><th>Hyresvärd</th><th>Status</th><th class="n">Annonser</th><th>Senast kollad</th></tr></thead><tbody></tbody></table>
+  </details>
+</section>
+
+<section id="v-koer" class="hide">
+  <h2>Mina köer</h2>
+  <p class="sub">Håll koll på vilka köer du står i och när de måste förnyas. Sparas bara i den här webbläsaren — ingen annan ser din lista, och den skickas ingenstans.</p>
+  <div id="qlist"></div>
+  <form id="qform" class="qform">
+    <h3 id="qformTitle">Lägg till kö</h3>
+    <label class="w2">Namn<input name="name" required list="qnames" placeholder="t.ex. Boplats Syd"></label>
+    <datalist id="qnames"></datalist>
+    <label class="w2">Webbadress<input name="url" type="url" placeholder="https://"></label>
+    <label>Köstart<input name="since" type="date"></label>
+    <label>Förnya senast<input name="renew" type="date"></label>
+    <label>Könummer / poäng<input name="ref"></label>
+    <label class="w2">Anteckning<input name="note"></label>
+    <div class="acts w2"><button class="pri" type="submit">Spara</button><button type="button" id="qcancel" class="hide">Avbryt</button></div>
+    <input type="hidden" name="id">
+  </form>
+  <details class="srcs"><summary>Säkerhetskopia</summary>
+    <p class="note">Spara en kopia av dina köer och sparade annonser, eller läs in en kopia på en annan dator eller telefon.</p>
+    <div class="acts"><button type="button" id="exp">Ladda ner kopia</button><label class="btn">Läs in kopia<input type="file" id="imp" accept="application/json" hidden></label><span id="bkmsg" class="note"></span></div>
+  </details>
+</section>
+
+<section id="v-fler" class="hide">
+  <h2>Kolla själv</h2>
+  <p class="sub">De här sajterna hämtas inte automatiskt — de förbjuder det i sina villkor, kräver inloggning eller stoppar robotar.</p>
+  <div class="links" id="manual"></div>
+  <h2>Intresseanmälan</h2>
+  <p class="sub">Hyresvärdar i Malmö som inte annonserar lediga lägenheter. Här anmäler man intresse och blir kontaktad.</p>
+  <div class="links" id="interest"></div>
+</section>
+
+</div>
+</main>
+<footer class="band"><div class="wrap note">Annonserna hämtas från hyresvärdarnas egna webbplatser. Kontrollera alltid uppgifterna hos hyresvärden innan du söker. Karta © OpenStreetMap-bidragsgivare.</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

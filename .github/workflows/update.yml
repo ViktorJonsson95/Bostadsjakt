@@ -1,0 +1,56 @@
+name: Hämta annonser och publicera
+
+on:
+  schedule:
+    # 06, 12 och 18 svensk vintertid (tiderna anges i UTC)
+    - cron: '0 5,11,17 * * *'
+  workflow_dispatch: # gör att du kan köra den manuellt från fliken Actions
+  push:
+    branches: [main]
+    paths: ['site/**', 'scraper/**', '.github/workflows/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Hämta annonser
+        run: npm run scrape
+
+      - name: Spara nya annonser i repot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/listings.json scraper/geocache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Uppdatera annonser"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

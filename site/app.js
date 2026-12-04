@@ -1,0 +1,243 @@
+import { MANUAL, INTEREST } from './links.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const safe = (u) => (/^https:\/\//i.test(u || '') ? esc(u) : '');
+const nf = new Intl.NumberFormat('sv-SE');
+const pad = (n) => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const pd = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const daysTo = (s) => { const d = pd(s); return d ? Math.round((d - pd(today())) / 864e5) : null; };
+const fmtD = (s, year) => { const d = pd(s); return d ? d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', ...(year || d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }) : esc(s || ''); };
+const ago = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? 'nyss' : h < 24 ? `${Math.floor(h)} h sedan` : `${Math.floor(h / 24)} d sedan`; };
+
+/* ---------- lokal lagring (bara i den här webbläsaren) ---------- */
+const KEY = 'bostadsjakt.v1';
+const store = (() => { try { return { ...{ queues: [], fav: {}, hidden: {}, filters: {}, sort: 'new', view: 'list' }, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { queues: [], fav: {}, hidden: {}, filters: {}, sort: 'new', view: 'list' }; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+
+let DATA = { listings: [], sources: [] };
+const srcName = (id) => DATA.sources.find((s) => s.id === id)?.name || id;
+
+/* ---------- vyer ---------- */
+const VIEWS = ['annonser', 'koer', 'fler'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'annonser';
+  VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hide', x !== v));
+  document.querySelectorAll('#nav a').forEach((a) => (a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (v === 'annonser' && store.view === 'map') showMap();
+}
+addEventListener('hashchange', route);
+
+/* ---------- annonser ---------- */
+const form = $('#filters');
+function filters() {
+  const f = Object.fromEntries(new FormData(form));
+  f.fav = form.fav.checked; f.hidden = form.hidden.checked;
+  return f;
+}
+function filtered() {
+  const f = filters();
+  const q = (f.q || '').toLowerCase().trim();
+  const now = Date.now();
+  let ls = DATA.listings.filter((l) =>
+    (!f.maxRent || (l.rent != null && l.rent <= +f.maxRent)) &&
+    (!f.minRooms || (l.rooms != null && l.rooms >= +f.minRooms)) &&
+    (!f.minSize || (l.size != null && l.size >= +f.minSize)) &&
+    (!f.source || l.source === f.source) &&
+    (!f.kind || l.kind === f.kind) &&
+    (!f.age || now - new Date(l.firstSeen) <= f.age * 864e5) &&
+    (!f.fav || store.fav[l.id]) &&
+    (f.hidden || !store.hidden[l.id]) &&
+    (!q || [l.address, l.area, l.title].join(' ').toLowerCase().includes(q)));
+  const by = {
+    new: (a, b) => b.firstSeen.localeCompare(a.firstSeen),
+    rent: (a, b) => (a.rent ?? 1e9) - (b.rent ?? 1e9),
+    rentd: (a, b) => (b.rent ?? -1) - (a.rent ?? -1),
+    size: (a, b) => (b.size ?? -1) - (a.size ?? -1),
+    sqm: (a, b) => (a.rent && a.size ? a.rent / a.size : 1e9) - (b.rent && b.size ? b.rent / b.size : 1e9),
+    move: (a, b) => (pd(a.moveIn) || new Date(0)) - (pd(b.moveIn) || new Date(0)),
+  };
+  return ls.sort(by[store.sort] || by.new);
+}
+const isNew = (l) => Date.now() - new Date(l.firstSeen) < 2 * 864e5;
+const kindTag = (k) => (k && k !== 'lägenhet' ? `<span class="tag k">${esc(k[0].toUpperCase() + k.slice(1))}</span>` : '');
+
+function renderList() {
+  const ls = filtered();
+  const total = DATA.listings.filter((l) => !store.hidden[l.id]).length;
+  $('#count').textContent = `${ls.length} lediga lägenheter` + (ls.length !== total ? ` av ${total}` : '');
+  $('#list tbody').innerHTML = ls.map((l) => {
+    const u = safe(l.url);
+    const addr = esc(l.address || l.title || 'Adress saknas');
+    const facts = [l.rooms != null && `${nf.format(l.rooms)} rok`, l.size != null && `${nf.format(l.size)} m²`, l.rent != null && `${nf.format(l.rent)} kr`, esc(l.area), esc(srcName(l.source))].filter(Boolean).join(' · ');
+    return `<tr data-id="${esc(l.id)}" class="${store.hidden[l.id] ? 'hid' : ''}">
+      <td class="fav"><button class="ico${store.fav[l.id] ? ' on' : ''}" data-a="fav" aria-label="Spara" title="Spara">${store.fav[l.id] ? '★' : '☆'}</button></td>
+      <td class="ad">${u ? `<a class="addr" href="${u}" target="_blank" rel="noopener">${addr}</a>` : addr}${kindTag(l.kind)}${isNew(l) ? ' <span class="tag new mobnew">Ny</span>' : ''}</td>
+      <td class="d">${esc(l.area)}</td>
+      <td class="d n">${l.rooms != null ? nf.format(l.rooms) : ''}</td>
+      <td class="d n">${l.size != null ? nf.format(l.size) : ''}</td>
+      <td class="d n">${l.rent != null ? nf.format(l.rent) + ' kr' : ''}</td>
+      <td class="d">${l.moveIn ? fmtD(l.moveIn) : ''}</td>
+      <td class="d">${esc(srcName(l.source))}</td>
+      <td class="d">${isNew(l) ? '<span class="tag new">Ny</span>' : `<span class="note">${fmtD(l.firstSeen.slice(0, 10))}</span>`}</td>
+      <td class="mob">${facts}</td>
+      <td class="act"><button class="ico" data-a="hide" title="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}" aria-label="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}">${store.hidden[l.id] ? '↺' : '✕'}</button></td></tr>`;
+  }).join('');
+  const empty = $('#empty');
+  empty.classList.toggle('hide', ls.length > 0);
+  empty.textContent = DATA.listings.length ? 'Inga lägenheter matchar filtren.' : 'Inga annonser hämtade än.';
+  if (map) drawMap(ls);
+}
+
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.closest('tr').dataset.id;
+  const bag = b.dataset.a === 'fav' ? store.fav : store.hidden;
+  if (bag[id]) delete bag[id]; else bag[id] = 1;
+  save(); renderList();
+});
+form.addEventListener('input', () => { store.filters = filters(); save(); renderList(); });
+form.addEventListener('submit', (e) => e.preventDefault());
+function activeFilters() {
+  const f = filters();
+  return ['maxRent', 'minRooms', 'minSize', 'q', 'source', 'kind', 'age', 'fav', 'hidden'].filter((k) => f[k]).length;
+}
+const ftoggle = $('#ftoggle');
+const syncToggle = () => { const n = activeFilters(); ftoggle.textContent = `Filter${n ? ` (${n})` : ''} ${form.classList.contains('open') ? '▴' : '▾'}`; };
+ftoggle.addEventListener('click', () => { form.classList.toggle('open'); ftoggle.setAttribute('aria-expanded', form.classList.contains('open')); syncToggle(); });
+form.addEventListener('input', syncToggle);
+$('#sort').addEventListener('change', (e) => { store.sort = e.target.value; save(); renderList(); });
+$('#reset').addEventListener('click', () => { form.reset(); store.filters = {}; save(); renderList(); });
+
+/* ---------- karta ---------- */
+let map = null, layer = null;
+function setView(v) {
+  store.view = v; save();
+  $('#vList').setAttribute('aria-pressed', v === 'list');
+  $('#vMap').setAttribute('aria-pressed', v === 'map');
+  $('#listWrap').classList.toggle('hide', v !== 'list');
+  $('#mapWrap').classList.toggle('hide', v !== 'map');
+  if (v === 'map') showMap();
+}
+function showMap() {
+  if (!window.L) { $('#mapNote').textContent = 'Kartan kunde inte laddas.'; return; }
+  if (!map) {
+    map = L.map('map', { scrollWheelZoom: true }).setView([55.595, 13.0], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  setTimeout(() => { map.invalidateSize(); drawMap(filtered()); }, 0);
+}
+function drawMap(ls) {
+  if (!layer) return;
+  layer.clearLayers();
+  const placed = ls.filter((l) => l.lat != null);
+  for (const l of placed) {
+    const u = safe(l.url);
+    const html = `<b>${esc(l.address || '')}</b><br>${[l.rooms != null && nf.format(l.rooms) + ' rok', l.size != null && nf.format(l.size) + ' m²', l.rent != null && nf.format(l.rent) + ' kr/mån'].filter(Boolean).join(' · ')}<br><span style="color:#5b6770">${esc(l.area || '')} · ${esc(srcName(l.source))}</span>${u ? `<br><a href="${u}" target="_blank" rel="noopener">Till annonsen ↗</a>` : ''}`;
+    L.circleMarker([l.lat, l.lng], { radius: 8, weight: 2, color: '#fff', fillColor: isNew(l) ? '#b8432f' : '#0b4f6c', fillOpacity: 0.9 }).bindPopup(html).addTo(layer);
+  }
+  $('#mapNote').textContent = `${placed.length} av ${ls.length} lägenheter kunde placeras på kartan. Röda = nya senaste två dygnen.`;
+}
+$('#vList').addEventListener('click', () => setView('list'));
+$('#vMap').addEventListener('click', () => setView('map'));
+
+/* ---------- källstatus ---------- */
+function renderSources() {
+  $('#srcTable tbody').innerHTML = DATA.sources.map((s) => `<tr>
+    <td>${safe(s.url) ? `<a href="${safe(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</td>
+    <td>${s.ok ? '<span class="ok">✓ OK</span>' : `<span class="bad" title="${esc(s.error)}">✗ Fel vid hämtning</span>`}</td>
+    <td class="n">${s.count}</td><td class="note">${s.checkedAt ? ago(s.checkedAt) : ''}</td></tr>`).join('');
+  const sel = form.source;
+  sel.innerHTML = '<option value="">Alla</option>' + DATA.sources.filter((s) => s.count).map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.count})</option>`).join('');
+  $('#nsrc').textContent = DATA.sources.length;
+}
+
+/* ---------- mina köer ---------- */
+const qform = $('#qform');
+function renderQueues() {
+  const qs = [...store.queues].sort((a, b) => (a.renew || '9').localeCompare(b.renew || '9'));
+  $('#qlist').innerHTML = qs.length ? qs.map((q) => {
+    const d = daysTo(q.renew); const u = safe(q.url);
+    const warn = d != null && d <= 30;
+    return `<div class="q" data-id="${esc(q.id)}">
+      <div class="nm"><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(q.name)}</a>` : esc(q.name)}</b>
+        <div class="meta">${[q.since && `I kön sedan ${fmtD(q.since)}${pd(q.since) ? ` (${Math.floor(-daysTo(q.since) / 365.25 * 10) / 10} år)` : ''}`, q.ref && `Nr/poäng: ${esc(q.ref)}`, q.note && esc(q.note)].filter(Boolean).join(' · ')}</div></div>
+      <div class="${warn ? 'warn' : 'meta'}">${q.renew ? (d < 0 ? `Förnyelsen gick ut ${fmtD(q.renew)}!` : `Förnya senast ${fmtD(q.renew)}${warn ? ` — ${d} dagar kvar` : ''}`) : ''}</div>
+      <div class="acts">${q.renew ? '<button data-q="renewed" title="Flytta fram förnyelsedatumet ett år">Förnyad ✓</button>' : ''}<button data-q="edit">Ändra</button><button class="ghost" data-q="del">Ta bort</button></div></div>`;
+  }).join('') : '<p class="empty">Du har inte lagt till några köer än. Börja med Boplats Syd om du står där.</p>';
+  $('#qnames').innerHTML = [...new Set([...MANUAL, ...DATA.sources].map((s) => s.name))].map((n) => `<option value="${esc(n)}">`).join('');
+}
+function qedit(q) {
+  qform.reset();
+  for (const el of qform.elements) if (el.name) el.value = q?.[el.name] ?? '';
+  $('#qformTitle').textContent = q ? 'Ändra kö' : 'Lägg till kö';
+  $('#qcancel').classList.toggle('hide', !q);
+  if (q) qform.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+qform.name.addEventListener('change', () => {
+  if (qform.url.value) return;
+  const hit = [...MANUAL, ...DATA.sources].find((s) => s.name === qform.name.value);
+  if (hit) qform.url.value = hit.url;
+});
+qform.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(qform));
+  const q = store.queues.find((x) => x.id === f.id);
+  if (q) Object.assign(q, f); else store.queues.push({ ...f, id: Math.random().toString(36).slice(2, 9) });
+  save(); qedit(null); renderQueues();
+});
+$('#qcancel').addEventListener('click', () => qedit(null));
+$('#qlist').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const row = b.closest('.q'); const q = store.queues.find((x) => x.id === row.dataset.id);
+  if (b.dataset.q === 'edit') qedit(q);
+  if (b.dataset.q === 'renewed') { const d = pd(q.renew) || new Date(); const base = d < new Date() ? new Date() : d; q.renew = `${base.getFullYear() + 1}-${pad(base.getMonth() + 1)}-${pad(base.getDate())}`; save(); renderQueues(); }
+  if (b.dataset.q === 'del') {
+    if (b.dataset.sure) { store.queues = store.queues.filter((x) => x !== q); save(); renderQueues(); }
+    else { b.dataset.sure = 1; b.textContent = 'Säker?'; }
+  }
+});
+$('#exp').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ app: 'bostadsjakt', v: 1, queues: store.queues, fav: store.fav, hidden: store.hidden }, null, 1)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `bostadsjakt-${today()}.json` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('#imp').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (d.app !== 'bostadsjakt' || !Array.isArray(d.queues)) throw 0;
+    Object.assign(store, { queues: d.queues, fav: d.fav || {}, hidden: d.hidden || {} });
+    save(); renderQueues(); renderList(); $('#bkmsg').textContent = 'Kopian är inläst.';
+  } catch { $('#bkmsg').textContent = 'Filen ser inte ut som en kopia från Bostadsjakt.'; }
+  e.target.value = '';
+});
+
+/* ---------- fler sajter ---------- */
+const card = (s) => `<a href="${safe(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)} ↗</b><span>${esc(s.note)}</span></a>`;
+$('#manual').innerHTML = MANUAL.map(card).join('');
+$('#interest').innerHTML = INTEREST.map(card).join('');
+
+/* ---------- start ---------- */
+for (const [k, v] of Object.entries(store.filters || {})) {
+  const el = form.elements[k]; if (!el) continue;
+  if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+}
+$('#sort').value = store.sort;
+renderQueues();
+route();
+try {
+  const res = await fetch(`data/listings.json?t=${Date.now()}`, { cache: 'no-store' });
+  DATA = await res.json();
+  $('#updated').textContent = `Uppdaterad ${new Date(DATA.updatedAt).toLocaleString('sv-SE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
+} catch {
+  $('#updated').textContent = 'Kunde inte läsa annonserna.';
+}
+renderSources();
+if (store.filters?.source) form.source.value = store.filters.source;
+renderList();
+renderQueues();
+syncToggle();
+setView(store.view);
