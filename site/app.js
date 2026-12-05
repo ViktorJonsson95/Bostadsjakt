@@ -82,17 +82,48 @@ function renderList() {
       <td class="d">${esc(srcName(l.source))}</td>
       <td class="d">${isNew(l) ? '<span class="tag new">Ny</span>' : `<span class="note">${fmtD(l.firstSeen.slice(0, 10))}</span>`}</td>
       <td class="mob">${facts}</td>
-      <td class="act"><button class="ico" data-a="hide" title="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}" aria-label="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}">${store.hidden[l.id] ? '↺' : '✕'}</button></td></tr>`;
+      <td class="act">${l.lat != null ? `<button class="ico pin${openId === l.id ? ' on' : ''}" data-a="map" aria-expanded="${openId === l.id}" aria-label="Visa på karta" title="Visa på karta">${PIN}</button>` : '<span class="ico pin" aria-hidden="true" style="visibility:hidden">' + PIN + '</span>'}<button class="ico" data-a="hide" title="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}" aria-label="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}">${store.hidden[l.id] ? '↺' : '✕'}</button></td></tr>`;
   }).join('');
   const empty = $('#empty');
   empty.classList.toggle('hide', ls.length > 0);
   empty.textContent = DATA.listings.length ? 'Inga lägenheter matchar filtren.' : 'Inga annonser hämtade än.';
   if (map) drawMap(ls);
+  if (openId) openMini(openId);
+}
+
+/* ---------- minikarta under raden ---------- */
+const PIN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+let openId = null, mini = null;
+function closeMini() {
+  if (mini) { mini.remove(); mini = null; }
+  document.querySelector('#list tr.exp')?.remove();
+  document.querySelectorAll('#list .pin.on').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); });
+}
+function openMini(id) {
+  closeMini();
+  const row = [...document.querySelectorAll('#list tbody tr')].find((r) => r.dataset.id === id);
+  const l = DATA.listings.find((x) => x.id === id);
+  if (!row || !l || l.lat == null || !window.L) { openId = null; return; }
+  openId = id;
+  const btn = row.querySelector('.pin'); btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+  row.insertAdjacentHTML('afterend', `<tr class="exp"><td colspan="11"><div class="mini" id="mini"></div>
+    <div class="minibar"><span class="note">${esc(l.address || '')}${l.area ? ' · ' + esc(l.area) : ''}</span><button type="button" class="ghost" data-a="big">Visa i kartvyn</button></div></td></tr>`);
+  mini = L.map('mini', { scrollWheelZoom: false, attributionControl: false }).setView([l.lat, l.lng], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mini);
+  L.circleMarker([l.lat, l.lng], { radius: 9, weight: 3, color: '#fff', fillColor: '#b8432f', fillOpacity: 1 }).addTo(mini);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(mini);
 }
 
 $('#list').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b) return;
+  if (b.dataset.a === 'big') {
+    const l = DATA.listings.find((x) => x.id === openId);
+    setView('map');
+    setTimeout(() => { map.setView([l.lat, l.lng], 16); markers.get(l.id)?.openPopup(); }, 50);
+    return;
+  }
   const id = b.closest('tr').dataset.id;
+  if (b.dataset.a === 'map') { if (openId === id) { closeMini(); openId = null; } else openMini(id); return; }
   const bag = b.dataset.a === 'fav' ? store.fav : store.hidden;
   if (bag[id]) delete bag[id]; else bag[id] = 1;
   save(); renderList();
@@ -112,6 +143,7 @@ $('#reset').addEventListener('click', () => { form.reset(); store.filters = {}; 
 
 /* ---------- karta ---------- */
 let map = null, layer = null;
+const markers = new Map();
 function setView(v) {
   store.view = v; save();
   $('#vList').setAttribute('aria-pressed', v === 'list');
@@ -131,12 +163,12 @@ function showMap() {
 }
 function drawMap(ls) {
   if (!layer) return;
-  layer.clearLayers();
+  layer.clearLayers(); markers.clear();
   const placed = ls.filter((l) => l.lat != null);
   for (const l of placed) {
     const u = safe(l.url);
     const html = `<b>${esc(l.address || '')}</b><br>${[l.rooms != null && nf.format(l.rooms) + ' rok', l.size != null && nf.format(l.size) + ' m²', l.rent != null && nf.format(l.rent) + ' kr/mån'].filter(Boolean).join(' · ')}<br><span style="color:#5b6770">${esc(l.area || '')} · ${esc(srcName(l.source))}</span>${u ? `<br><a href="${u}" target="_blank" rel="noopener">Till annonsen ↗</a>` : ''}`;
-    L.circleMarker([l.lat, l.lng], { radius: 8, weight: 2, color: '#fff', fillColor: isNew(l) ? '#b8432f' : '#0b4f6c', fillOpacity: 0.9 }).bindPopup(html).addTo(layer);
+    markers.set(l.id, L.circleMarker([l.lat, l.lng], { radius: 8, weight: 2, color: '#fff', fillColor: isNew(l) ? '#b8432f' : '#0b4f6c', fillOpacity: 0.9 }).bindPopup(html).addTo(layer));
   }
   $('#mapNote').textContent = `${placed.length} av ${ls.length} lägenheter kunde placeras på kartan. Röda = nya senaste två dygnen.`;
 }

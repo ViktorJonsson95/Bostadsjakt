@@ -48,6 +48,12 @@ th{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
 .tag.k{margin-inline-start:6px}
 .ico{border:0;background:none;min-height:36px;padding:4px 6px;font-size:17px;color:var(--mut)}
 .ico.on{color:var(--brick)}
+.ico.pin{vertical-align:middle}.ico.pin svg{display:block}
+.list td.act{white-space:nowrap}.list td.act .ico{display:inline-flex;vertical-align:middle}
+.list tr.exp td{padding:4px 0 14px;background:none!important}
+.mini{height:240px;border-radius:10px;border:1px solid var(--line)}
+.minibar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.list tr.exp .mini{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}}
 .empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;margin-top:8px}
 #map{height:min(70vh,640px);border-radius:12px;border:1px solid var(--line)}
 .leaflet-popup-content{font:14px/1.45 Archivo,system-ui,sans-serif}
@@ -80,7 +86,10 @@ footer{border-top:1px solid var(--line)}
   .list td.fav{grid-row:1/3;grid-column:1}
   .list td.ad{grid-column:2}
   .list td.mob{display:block;grid-column:2;color:var(--mut);font-size:13px}
-  .list td.act{grid-column:3;grid-row:1/3}
+  .list td.act{grid-column:3;grid-row:1/3;display:flex;align-items:center}
+  .list tr.exp{display:block;padding:0 0 10px}
+  .list tr.exp td{display:block}
+  .mini{height:200px}
   #srcTable td{padding:6px 4px}
 }
 @media(min-width:701px){.list td.mob,.mobnew{display:none}}
