@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:10:09.381Z",
+ "updatedAt": "2026-12-05T17:42:29.288Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 655
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 599
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1361
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 1180
   },
   {
    "id": "bostaden",
@@ -25,18 +25,28 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1119
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 1201
   },
   {
    "id": "brinova",
    "name": "Brinova",
    "url": "https://marknad.brinova.se/ledigt/lagenhet",
    "ok": false,
-   "error": "fetch failed",
+   "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 15,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
+   "checkedAt": "2026-12-05T17:42:29.288Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
+  },
+  {
+   "id": "cafastigheter",
+   "name": "CA Fastigheter",
+   "url": "https://minasidor.cafastigheter.se/ledigt/lagenhet",
+   "ok": false,
+   "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "count": 0,
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "lastOk": null
   },
   {
    "id": "derome",
@@ -44,8 +54,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1746
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 1677
   },
   {
    "id": "malmsjopersson",
@@ -53,8 +63,17 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 3763
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 3637
+  },
+  {
+   "id": "franshill",
+   "name": "Franshill",
+   "url": "https://www.franshill.se/hyresledigt/lagenhet/",
+   "ok": true,
+   "count": 3,
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 2070
   },
   {
    "id": "malmoborg",
@@ -62,8 +81,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 4921
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 5154
   },
   {
    "id": "heimstaden",
@@ -71,18 +90,27 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 42,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1998
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 1997
   },
   {
    "id": "jyma",
    "name": "Jyma Fastigheter",
    "url": "https://www.jyma.se/lediga-lagenheter/",
    "ok": false,
-   "error": "fetch failed",
+   "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
+   "checkedAt": "2026-12-05T17:42:29.288Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
+  },
+  {
+   "id": "laris",
+   "name": "Laris Fastigheter",
+   "url": "https://laris.se/lediga-lagenheter",
+   "ok": true,
+   "count": 1,
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 824
   },
   {
    "id": "limhamnshus",
@@ -90,8 +118,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 744
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 941
   },
   {
    "id": "malmocity",
@@ -99,8 +127,8 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 679
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 667
   },
   {
    "id": "mkb",
@@ -108,8 +136,27 @@
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
    "count": 60,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1142
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 1515
+  },
+  {
+   "id": "rikshem",
+   "name": "Rikshem",
+   "url": "https://minasidor.rikshem.se/ledigt/lagenhet",
+   "ok": false,
+   "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "count": 0,
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "lastOk": null
+  },
+  {
+   "id": "salana",
+   "name": "Salana Fastigheter",
+   "url": "https://salana.se/objekt/",
+   "ok": true,
+   "count": 0,
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 823
   },
   {
    "id": "stadsbostader",
@@ -117,8 +164,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 11055
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 11017
   },
   {
    "id": "superbygg",
@@ -126,8 +173,8 @@
    "url": "https://www.superbygg.se/lediga-lägenheter/malmö-lägenheter-46707954",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1011
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 907
   },
   {
    "id": "svenskahus",
@@ -135,17 +182,17 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 575
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 608
   },
   {
    "id": "trianon",
    "name": "Trianon",
    "url": "https://minasidor.trianon.se/ledigt/lagenhet",
    "ok": false,
-   "error": "fetch failed",
+   "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 21,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
+   "checkedAt": "2026-12-05T17:42:29.288Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -154,8 +201,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 48,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 2149
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 2126
   },
   {
    "id": "vitaorn",
@@ -163,11 +210,91 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 8,
-   "checkedAt": "2026-12-05T14:10:09.381Z",
-   "ms": 1011
+   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "ms": 974
   }
  ],
  "listings": [
+  {
+   "id": "franshill:295670",
+   "source": "franshill",
+   "address": "Lundavägen 55 B",
+   "area": null,
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 52,
+   "rent": 8389,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://www.franshill.se/hyresledigt/295670-lundavagen-55-b-malmo/",
+   "image": "https://media.homeq.se/apartment_images/7abc70e632e142c6b40f4aa0a5aba7f4.jpeg",
+   "lat": 55.61273,
+   "lng": 13.03907,
+   "firstSeen": "2026-12-05T17:42:29.288Z"
+  },
+  {
+   "id": "franshill:297360",
+   "source": "franshill",
+   "address": "Gasverksg 14",
+   "area": null,
+   "city": "Malmö",
+   "rooms": 4,
+   "size": 116,
+   "rent": 18393,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://www.franshill.se/hyresledigt/297360-gasverksg-14-malmo/",
+   "image": "https://media.homeq.se/apartment_images/20e3e553dc1446fea5c111fb2c7f2db1.jpeg",
+   "lat": 55.60512,
+   "lng": 13.00982,
+   "firstSeen": "2026-12-05T17:42:29.288Z"
+  },
+  {
+   "id": "franshill:297883",
+   "source": "franshill",
+   "address": "Rosendalsvägen 7B",
+   "area": null,
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 58,
+   "rent": 8493,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://www.franshill.se/hyresledigt/297883-rosendalsvagen-7b-malmo/",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E",
+   "lat": 55.61268,
+   "lng": 13.03598,
+   "firstSeen": "2026-12-05T17:42:29.288Z"
+  },
+  {
+   "id": "laris:lgh-alm31",
+   "source": "laris",
+   "address": "Almedalsgatan 1",
+   "area": null,
+   "city": "Malmö",
+   "rooms": 5,
+   "size": 139.3,
+   "rent": 19314,
+   "floor": null,
+   "moveIn": "2027-01-04",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": "Etagevåning 5 rok",
+   "url": "https://laris.se/lgh-alm31",
+   "image": "https://laris.se/images/alm31-hall-nere.jpg",
+   "lat": 55.61042,
+   "lng": 13.03253,
+   "firstSeen": "2026-12-05T17:42:29.288Z"
+  },
   {
    "id": "brinova:71510222",
    "source": "brinova",
@@ -483,7 +610,7 @@
    "kind": "lägenhet",
    "title": "Einar Hansens Esplanad 65 B",
    "url": "https://www.deromefastighet.se/lediga-lagenheter/lagenhet/2810-103-1",
-   "image": "https://www.deromefastighet.se/storage/E3B9BFFEA2CE2F04719ADD8166C8B60A7E6CE924C965AE16B352767E2796F7AC/fff60c3de1914be9bb9151dac921722c/jpg/media/a232f705103c457390a38e37f2d8f1bd/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
+   "image": "https://www.deromefastighet.se/storage/2C6C0E6A19F8E0320F3DEDA45A76C8DDA40184F8B9303C55A8B9C3246D896FB6/fff60c3de1914be9bb9151dac921722c/jpg/media/d3f560e9730f4ae0b9dbed9b51f5b3a5/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
    "lat": 55.61628,
    "lng": 12.98065,
    "firstSeen": "2026-12-04T23:12:51.326Z"
