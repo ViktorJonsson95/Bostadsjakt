@@ -47,6 +47,7 @@ function filtered() {
     (!f.source || l.source === f.source) &&
     (!f.kind || l.kind === f.kind) &&
     (!f.age || now - new Date(l.firstSeen) <= f.age * 864e5) &&
+    !store.offAreas[areaOf(l)] &&
     (!f.fav || store.fav[l.id]) &&
     (f.hidden || !store.hidden[l.id]) &&
     (!q || [l.address, l.area, l.title].join(' ').toLowerCase().includes(q)));
@@ -132,14 +133,49 @@ form.addEventListener('input', () => { store.filters = filters(); save(); render
 form.addEventListener('submit', (e) => e.preventDefault());
 function activeFilters() {
   const f = filters();
-  return ['maxRent', 'minRooms', 'minSize', 'q', 'source', 'kind', 'age', 'fav', 'hidden'].filter((k) => f[k]).length;
+  return ['maxRent', 'minRooms', 'minSize', 'q', 'source', 'kind', 'age', 'fav', 'hidden'].filter((k) => f[k]).length + (Object.keys(store.offAreas).length ? 1 : 0);
 }
+
+/* ---------- områdesfilter ---------- */
+// Sparar bortvalda områden, så att nya områden som dyker upp syns automatiskt.
+const UNKNOWN = 'Okänt område';
+const areaOf = (l) => l.area || UNKNOWN;
+store.offAreas ||= {};
+function allAreas() {
+  const c = new Map();
+  for (const l of DATA.listings) c.set(areaOf(l), (c.get(areaOf(l)) || 0) + 1);
+  return [...c].sort((a, b) => (a[0] === UNKNOWN) - (b[0] === UNKNOWN) || a[0].localeCompare(b[0], 'sv'));
+}
+function renderAreas() {
+  const q = $('#areaSearch').value.toLowerCase().trim();
+  const areas = allAreas();
+  $('#areaList').innerHTML = areas.filter(([a]) => !q || a.toLowerCase().includes(q)).map(([a, n]) =>
+    `<label><input type="checkbox" data-area="${esc(a)}"${store.offAreas[a] ? '' : ' checked'}> ${esc(a)} <span class="c">${n}</span></label>`).join('') || '<p class="note">Inget område matchar.</p>';
+  const on = areas.filter(([a]) => !store.offAreas[a]).length;
+  $('#areaToggle').textContent = on === areas.length ? 'Alla' : on === 0 ? 'Inga' : `${on} av ${areas.length}`;
+}
+function areasChanged() { save(); renderAreas(); renderList(); syncToggle(); }
+$('#areaToggle').addEventListener('click', () => {
+  const p = $('#areaPanel'); const open = p.classList.toggle('hide') === false;
+  $('#areaToggle').setAttribute('aria-expanded', open);
+  if (open) $('#areaSearch').focus();
+});
+$('#areaList').addEventListener('change', (e) => {
+  const a = e.target.dataset.area; if (a == null) return;
+  if (e.target.checked) delete store.offAreas[a]; else store.offAreas[a] = 1;
+  areasChanged();
+});
+$('#areaSearch').addEventListener('input', (e) => { e.stopPropagation(); renderAreas(); });
+// "Alla"/"Inga" gäller de områden som syns i sökningen.
+const visibleAreas = () => [...$('#areaList').querySelectorAll('[data-area]')].map((i) => i.dataset.area);
+$('#areaAll').addEventListener('click', () => { visibleAreas().forEach((a) => delete store.offAreas[a]); areasChanged(); });
+$('#areaNone').addEventListener('click', () => { visibleAreas().forEach((a) => (store.offAreas[a] = 1)); areasChanged(); });
 const ftoggle = $('#ftoggle');
 const syncToggle = () => { const n = activeFilters(); ftoggle.textContent = `Filter${n ? ` (${n})` : ''} ${form.classList.contains('open') ? '▴' : '▾'}`; };
 ftoggle.addEventListener('click', () => { form.classList.toggle('open'); ftoggle.setAttribute('aria-expanded', form.classList.contains('open')); syncToggle(); });
 form.addEventListener('input', syncToggle);
 $('#sort').addEventListener('change', (e) => { store.sort = e.target.value; save(); renderList(); });
-$('#reset').addEventListener('click', () => { form.reset(); store.filters = {}; save(); renderList(); });
+$('#reset').addEventListener('click', () => { form.reset(); store.filters = {}; store.offAreas = {}; save(); renderAreas(); renderList(); syncToggle(); });
 
 /* ---------- karta ---------- */
 let map = null, layer = null;
@@ -269,6 +305,7 @@ try {
 }
 renderSources();
 if (store.filters?.source) form.source.value = store.filters.source;
+renderAreas();
 renderList();
 renderQueues();
 syncToggle();

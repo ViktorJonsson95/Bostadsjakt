@@ -33,7 +33,15 @@
     <label>Max hyra<input name="maxRent" type="number" inputmode="numeric" placeholder="kr/mån"></label>
     <label>Minst rum<input name="minRooms" type="number" step="0.5" inputmode="decimal"></label>
     <label>Minst m²<input name="minSize" type="number" inputmode="numeric"></label>
-    <label>Område / adress<input name="q" type="search" placeholder="t.ex. Möllan"></label>
+    <label>Adress<input name="q" type="search" placeholder="t.ex. Södra Förstadsg"></label>
+    <div class="areabtn"><span class="lbl">Områden</span><button type="button" id="areaToggle" aria-expanded="false" aria-controls="areaPanel">Alla</button></div>
+    <div id="areaPanel" class="areapanel hide">
+      <div class="areatop">
+        <input type="search" id="areaSearch" placeholder="Sök område" aria-label="Sök område">
+        <button type="button" id="areaAll">Alla</button><button type="button" id="areaNone">Inga</button>
+      </div>
+      <div id="areaList" class="arealist"></div>
+    </div>
     <label>Hyresvärd<select name="source"><option value="">Alla</option></select></label>
     <label>Typ<select name="kind"><option value="">Alla</option><option value="lägenhet">Vanlig</option><option value="student">Student</option><option value="senior">Senior</option><option value="ungdom">Ungdom</option></select></label>
     <label>Nya<select name="age"><option value="">Alla</option><option value="1">Senaste dygnet</option><option value="3">Senaste 3 dagarna</option><option value="7">Senaste veckan</option></select></label>

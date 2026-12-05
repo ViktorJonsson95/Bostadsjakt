@@ -27,6 +27,16 @@ button.ghost{border-color:transparent;background:none;color:var(--mut)}
 .filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;background:var(--soft);padding:14px;border-radius:12px;align-items:end}
 .filters .chk{display:flex;gap:8px;align-items:center;min-height:42px;font-size:14px;color:var(--ink)}
 .filters .chk input{width:20px;min-height:20px;margin:0}
+.areabtn .lbl{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.areabtn button{width:100%;justify-content:space-between;font-weight:500;font-size:15px}
+.areabtn button::after{content:'▾';color:var(--mut)}
+.areabtn button[aria-expanded=true]::after{content:'▴'}
+.areapanel{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.areatop{display:flex;gap:6px;margin-bottom:8px}.areatop input{flex:1;min-height:38px}
+.arealist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 12px;max-height:280px;overflow-y:auto;padding-inline-end:10px}
+.arealist label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);min-height:36px;cursor:pointer}
+.arealist input{width:18px;min-height:18px;margin:0;flex:none}
+.arealist .c{color:var(--mut);font-size:12px;margin-inline-start:auto}
 .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 8px}
 .bar .right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .count{font-weight:700;font-size:17px}
