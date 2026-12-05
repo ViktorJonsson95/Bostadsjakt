@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T17:42:29.288Z",
+ "updatedAt": "2026-12-05T23:00:27.522Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 599
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 571
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 1180
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1459
   },
   {
    "id": "bostaden",
@@ -25,8 +25,8 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 1201
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1163
   },
   {
    "id": "brinova",
@@ -35,7 +35,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 15,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "checkedAt": "2026-12-05T23:00:27.522Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -45,7 +45,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "checkedAt": "2026-12-05T23:00:27.522Z",
    "lastOk": null
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 1677
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 2002
   },
   {
    "id": "malmsjopersson",
@@ -63,8 +63,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 3637
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 3697
   },
   {
    "id": "franshill",
@@ -72,8 +72,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 3,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 2070
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 2300
   },
   {
    "id": "malmoborg",
@@ -81,8 +81,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 5154
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 3107
   },
   {
    "id": "heimstaden",
@@ -90,8 +90,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 42,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 1997
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 2001
   },
   {
    "id": "jyma",
@@ -100,7 +100,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "checkedAt": "2026-12-05T23:00:27.522Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -109,8 +109,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 824
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 789
   },
   {
    "id": "limhamnshus",
@@ -118,8 +118,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 941
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1050
   },
   {
    "id": "malmocity",
@@ -127,8 +127,8 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 667
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 550
   },
   {
    "id": "mkb",
@@ -136,8 +136,8 @@
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
    "count": 60,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 1515
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1555
   },
   {
    "id": "rikshem",
@@ -146,7 +146,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "checkedAt": "2026-12-05T23:00:27.522Z",
    "lastOk": null
   },
   {
@@ -155,8 +155,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 823
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1048
   },
   {
    "id": "stadsbostader",
@@ -164,8 +164,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 11017
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 10839
   },
   {
    "id": "superbygg",
@@ -173,8 +173,8 @@
    "url": "https://www.superbygg.se/lediga-lägenheter/malmö-lägenheter-46707954",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 907
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 820
   },
   {
    "id": "svenskahus",
@@ -182,8 +182,8 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 608
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 412
   },
   {
    "id": "trianon",
@@ -192,7 +192,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 21,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
+   "checkedAt": "2026-12-05T23:00:27.522Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -201,8 +201,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 48,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 2126
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1929
   },
   {
    "id": "vitaorn",
@@ -210,11 +210,231 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 8,
-   "checkedAt": "2026-12-05T17:42:29.288Z",
-   "ms": 974
+   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "ms": 1088
   }
  ],
  "listings": [
+  {
+   "id": "heimstaden:1111102-1502",
+   "source": "heimstaden",
+   "address": "Lundavägen 17 B",
+   "area": "Östervärn",
+   "city": "Malmö",
+   "rooms": 1,
+   "size": 42,
+   "rent": 8683,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-42m%C2%B2-1111102-1502/",
+   "image": null,
+   "lat": 55.6070475,
+   "lng": 13.0275713,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6537100-1103",
+   "source": "heimstaden",
+   "address": "Vattenverksvägen 5",
+   "area": "Kirsebergsstaden/Rostorp",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 73,
+   "rent": 10649,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-73m%C2%B2-6537100-1103/",
+   "image": null,
+   "lat": 55.609306,
+   "lng": 13.034359,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6851114-1401",
+   "source": "heimstaden",
+   "address": "Agnesfridsvägen 25",
+   "area": "Almgården",
+   "city": "Malmö",
+   "rooms": 3,
+   "size": 75,
+   "rent": 11101,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-75m%C2%B2-6851114-1401/",
+   "image": null,
+   "lat": 55.57938,
+   "lng": 13.059284,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6851131-1402",
+   "source": "heimstaden",
+   "address": "Agnesfridsvägen 33",
+   "area": "Almgården",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 61,
+   "rent": 9804,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-61m%C2%B2-6851131-1402/",
+   "image": null,
+   "lat": 55.579407,
+   "lng": 13.05824,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6851212-1401",
+   "source": "heimstaden",
+   "address": "Agnesfridsvägen 99",
+   "area": "Almgården",
+   "city": "Malmö",
+   "rooms": 3,
+   "size": 76,
+   "rent": 11547,
+   "floor": null,
+   "moveIn": "2027-03-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-76m%C2%B2-6851212-1401/",
+   "image": null,
+   "lat": 55.577667,
+   "lng": 13.05842,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6853126-1304",
+   "source": "heimstaden",
+   "address": "Fågelbacksgatan 11 G",
+   "area": "Kronprinsen",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 55,
+   "rent": 10553,
+   "floor": null,
+   "moveIn": "2027-02-15",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-55m%C2%B2-6853126-1304/",
+   "image": null,
+   "lat": 55.597847,
+   "lng": 12.985622,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:6853157-1101",
+   "source": "heimstaden",
+   "address": "Mariedalsvägen 32 K",
+   "area": "Kronprinsen",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 55,
+   "rent": 10553,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-55m%C2%B2-6853157-1101/",
+   "image": null,
+   "lat": 55.59713,
+   "lng": 12.983903,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:7404108-1203",
+   "source": "heimstaden",
+   "address": "Nydalavägen 3 H",
+   "area": "Almhög",
+   "city": "Malmö",
+   "rooms": 3,
+   "size": 70,
+   "rent": 10609,
+   "floor": null,
+   "moveIn": "2027-01-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-70m%C2%B2-7404108-1203/",
+   "image": null,
+   "lat": 55.574966,
+   "lng": 13.02414,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:760110011001",
+   "source": "heimstaden",
+   "address": "Östra Förstadsgatan 27 A",
+   "area": "Slussen",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 40,
+   "rent": 7318,
+   "floor": null,
+   "moveIn": "2027-02-15",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-40m%C2%B2-760110011001/",
+   "image": null,
+   "lat": 55.606777,
+   "lng": 13.019392,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:8501113-1102",
+   "source": "heimstaden",
+   "address": "Östergårdsgatan 2 C",
+   "area": "Kirsebergsstaden/Rostorp",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 54,
+   "rent": 9357,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-54m%C2%B2-8501113-1102/",
+   "image": null,
+   "lat": 55.607216,
+   "lng": 13.040435,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
+  {
+   "id": "heimstaden:8501180-1201",
+   "source": "heimstaden",
+   "address": "Hagstorpsgatan 13",
+   "area": "Kirsebergsstaden/Rostorp",
+   "city": "Malmö",
+   "rooms": 1,
+   "size": 41,
+   "rent": 6473,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-41m%C2%B2-8501180-1201/",
+   "image": null,
+   "lat": 55.60703,
+   "lng": 13.040542,
+   "firstSeen": "2026-12-05T23:00:27.522Z"
+  },
   {
    "id": "franshill:295670",
    "source": "franshill",
@@ -610,7 +830,7 @@
    "kind": "lägenhet",
    "title": "Einar Hansens Esplanad 65 B",
    "url": "https://www.deromefastighet.se/lediga-lagenheter/lagenhet/2810-103-1",
-   "image": "https://www.deromefastighet.se/storage/2C6C0E6A19F8E0320F3DEDA45A76C8DDA40184F8B9303C55A8B9C3246D896FB6/fff60c3de1914be9bb9151dac921722c/jpg/media/d3f560e9730f4ae0b9dbed9b51f5b3a5/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
+   "image": "https://www.deromefastighet.se/storage/81639625B54DB524F5371755E5975C5A74A0EB0E13B6D4BE298BA2C406CBD6AB/fff60c3de1914be9bb9151dac921722c/jpg/media/c264a904318b475182db6555e3cdd9d8/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
    "lat": 55.61628,
    "lng": 12.98065,
    "firstSeen": "2026-12-04T23:12:51.326Z"
@@ -633,26 +853,6 @@
    "image": null,
    "lat": 55.58823,
    "lng": 13.054029,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:1240111-1104",
-   "source": "heimstaden",
-   "address": "Hjalmar Gullbergsgatan 2 A",
-   "area": "Rörsjöstaden",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 37,
-   "rent": 8277,
-   "floor": null,
-   "moveIn": "2027-02-01",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-37m%C2%B2-1240111-1104/",
-   "image": null,
-   "lat": 55.604,
-   "lng": 13.013904,
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -796,26 +996,6 @@
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
-   "id": "heimstaden:6228125-1101",
-   "source": "heimstaden",
-   "address": "Slussgatan 17 U5",
-   "area": "Slussen",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 34,
-   "rent": 7524,
-   "floor": null,
-   "moveIn": "2027-01-18",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-34m%C2%B2-6228125-1101/",
-   "image": null,
-   "lat": 55.608097,
-   "lng": 13.016898,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
    "id": "heimstaden:6228125-1303",
    "source": "heimstaden",
    "address": "Slussgatan 17 U5",
@@ -833,86 +1013,6 @@
    "image": null,
    "lat": 55.608098,
    "lng": 13.0168984,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6806101-1001",
-   "source": "heimstaden",
-   "address": "Nobelvägen 92 A",
-   "area": "Östervärn",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 33,
-   "rent": 6477,
-   "floor": null,
-   "moveIn": "2027-01-15",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-33m%C2%B2-6806101-1001/",
-   "image": null,
-   "lat": 55.60541,
-   "lng": 13.028997,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6851142-1504",
-   "source": "heimstaden",
-   "address": "Agnesfridsvägen 43",
-   "area": "Almgården",
-   "city": "Malmö",
-   "rooms": 3,
-   "size": 75,
-   "rent": 8456,
-   "floor": null,
-   "moveIn": "Nu / enligt överenskommelse",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-75m%C2%B2-6851142-1504/",
-   "image": null,
-   "lat": 55.578846,
-   "lng": 13.058972,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6851163-1203",
-   "source": "heimstaden",
-   "address": "Agnesfridsvägen 61",
-   "area": "Almgården",
-   "city": "Malmö",
-   "rooms": 3,
-   "size": 75,
-   "rent": 11458,
-   "floor": null,
-   "moveIn": "2027-02-01",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-75m%C2%B2-6851163-1203/",
-   "image": null,
-   "lat": 55.57778,
-   "lng": 13.059913,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6851181-1202",
-   "source": "heimstaden",
-   "address": "Agnesfridsvägen 81",
-   "area": "Almgården",
-   "city": "Malmö",
-   "rooms": 2,
-   "size": 61,
-   "rent": 9649,
-   "floor": null,
-   "moveIn": "Nu / enligt överenskommelse",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-61m%C2%B2-6851181-1202/",
-   "image": null,
-   "lat": 55.576298,
-   "lng": 13.059319,
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -1016,26 +1116,6 @@
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
-   "id": "heimstaden:6875101-1302",
-   "source": "heimstaden",
-   "address": "Åhusgatan 6",
-   "area": "Västra Sorgenfri",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 37,
-   "rent": 7533,
-   "floor": null,
-   "moveIn": "2027-03-01",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-37m%C2%B2-6875101-1302/",
-   "image": null,
-   "lat": 55.59327,
-   "lng": 13.01973,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
    "id": "heimstaden:6879101-1108",
    "source": "heimstaden",
    "address": "Östergatan 16",
@@ -1116,26 +1196,6 @@
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
-   "id": "heimstaden:6879110-1610",
-   "source": "heimstaden",
-   "address": "Humlegatan 9",
-   "area": "Gamla staden",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 43,
-   "rent": 9225,
-   "floor": null,
-   "moveIn": "2027-02-15",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-43m%C2%B2-6879110-1610/",
-   "image": null,
-   "lat": 55.606934,
-   "lng": 13.008217,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
    "id": "heimstaden:6879110-1620",
    "source": "heimstaden",
    "address": "Humlegatan 9",
@@ -1190,46 +1250,6 @@
    "kind": "lägenhet",
    "title": null,
    "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-43m%C2%B2-6879121-1221/",
-   "image": null,
-   "lat": 55.605843,
-   "lng": 13.008223,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6879121-1409",
-   "source": "heimstaden",
-   "address": "Stora Kvarngatan 53",
-   "area": "Gamla staden",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 43,
-   "rent": 9369,
-   "floor": null,
-   "moveIn": "2027-02-10",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-43m%C2%B2-6879121-1409/",
-   "image": null,
-   "lat": 55.605843,
-   "lng": 13.008223,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:6879121-1602",
-   "source": "heimstaden",
-   "address": "Stora Kvarngatan 53",
-   "area": "Gamla staden",
-   "city": "Malmö",
-   "rooms": 1,
-   "size": 43,
-   "rent": 9430,
-   "floor": null,
-   "moveIn": "2027-02-15",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-43m%C2%B2-6879121-1602/",
    "image": null,
    "lat": 55.605843,
    "lng": 13.008223,
@@ -1393,26 +1413,6 @@
    "image": null,
    "lat": 55.604652,
    "lng": 13.033835,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "heimstaden:7403113-1003",
-   "source": "heimstaden",
-   "address": "Västra Hindbyvägen 5 C",
-   "area": "Almhög",
-   "city": "Malmö",
-   "rooms": 3,
-   "size": 70,
-   "rent": 11042,
-   "floor": null,
-   "moveIn": "Nu / enligt överenskommelse",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://heimstaden.com/se/sok-lagenhet/Malmo-70m%C2%B2-7403113-1003/",
-   "image": null,
-   "lat": 55.5760985,
-   "lng": 13.0252957,
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
