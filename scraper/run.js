@@ -34,6 +34,9 @@ for (const f of files) {
     sources.push({ id: src.id, name: src.name, url: src.url, ok: true, count: unique.length, checkedAt: now, ms: Date.now() - t0 });
     console.log(`✓ ${src.id.padEnd(22)} ${String(unique.length).padStart(3)} annonser  (${Date.now() - t0} ms)`);
   } catch (e) {
+    // Nätverksfel ger bara 'fetch failed'; orsaken (t.ex. ECONNRESET) ligger i e.cause.
+    const why = e.cause?.code || e.cause?.message;
+    if (why) e.message = `${e.message} (${why})`;
     // Behåll förra körningens annonser om en källa tillfälligt fallerar.
     const kept = prev.listings.filter((l) => l.source === src.id);
     listings.push(...kept);

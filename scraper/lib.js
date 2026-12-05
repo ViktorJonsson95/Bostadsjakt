@@ -71,7 +71,7 @@ const MALMO = [
   'triangeln', 'nydala', 'augustenborg', 'kulladal', 'hindby', 'jägersro', 'segevång', 'kastanjegården',
   'södra innerstaden', 'västra innerstaden', 'innerstaden', 'nyhamnen', 'sibbarp', 'mellanhedsparken',
   'annelund', 'sorgenfri', 'dammfri', 'ribersborg', 'hyllievång', 'fortuna', 'elinelund', 'gyllebo',
-  'videdal', 'toftanäs', 'almhög', 'heleneholm', 'professorsstaden', 'bulltofta', 'lorensborg', 'mellanheden', 'sege park', 'kirsebergsstaden', 'johanneslust',
+  'videdal', 'toftanäs', 'almhög', 'heleneholm', 'professorsstaden', 'bulltofta', 'lorensborg', 'mellanheden', 'sege park', 'kirsebergsstaden', 'johanneslust', 'kryddgården', 'gamla väster',
 ];
 const NOT_MALMO = ['arlöv', 'burlöv', 'åkarp', 'staffanstorp', 'lomma', 'bjärred', 'vellinge', 'svedala', 'hjärup', 'lund'];
 
