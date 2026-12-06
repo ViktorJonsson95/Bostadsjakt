@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T23:00:27.522Z",
+ "updatedAt": "2026-12-06T14:17:56.010Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 571
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 542
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1459
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1274
   },
   {
    "id": "bostaden",
@@ -25,8 +25,8 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1163
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1172
   },
   {
    "id": "brinova",
@@ -35,7 +35,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 15,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "checkedAt": "2026-12-06T14:17:56.010Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -45,7 +45,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "checkedAt": "2026-12-06T14:17:56.010Z",
    "lastOk": null
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 2002
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1939
   },
   {
    "id": "malmsjopersson",
@@ -63,8 +63,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 3697
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 3948
   },
   {
    "id": "franshill",
@@ -72,8 +72,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 3,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 2300
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 2642
   },
   {
    "id": "malmoborg",
@@ -81,8 +81,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 3107
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 3124
   },
   {
    "id": "heimstaden",
@@ -90,8 +90,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 42,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 2001
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 2435
   },
   {
    "id": "jyma",
@@ -100,7 +100,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "checkedAt": "2026-12-06T14:17:56.010Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -109,8 +109,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 789
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 821
   },
   {
    "id": "limhamnshus",
@@ -118,8 +118,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1050
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1107
   },
   {
    "id": "malmocity",
@@ -127,8 +127,8 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 550
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 807
   },
   {
    "id": "mkb",
@@ -136,8 +136,8 @@
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
    "count": 60,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1555
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 2177
   },
   {
    "id": "rikshem",
@@ -146,7 +146,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "checkedAt": "2026-12-06T14:17:56.010Z",
    "lastOk": null
   },
   {
@@ -155,8 +155,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1048
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 866
   },
   {
    "id": "stadsbostader",
@@ -164,8 +164,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 10839
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 11040
   },
   {
    "id": "superbygg",
@@ -173,8 +173,8 @@
    "url": "https://www.superbygg.se/lediga-lägenheter/malmö-lägenheter-46707954",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 820
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1090
   },
   {
    "id": "svenskahus",
@@ -182,8 +182,8 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 412
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 526
   },
   {
    "id": "trianon",
@@ -192,7 +192,7 @@
    "ok": false,
    "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "count": 21,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
+   "checkedAt": "2026-12-06T14:17:56.010Z",
    "lastOk": "2026-12-04T23:12:51.326Z"
   },
   {
@@ -201,8 +201,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 48,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1929
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 2342
   },
   {
    "id": "vitaorn",
@@ -210,8 +210,8 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 8,
-   "checkedAt": "2026-12-05T23:00:27.522Z",
-   "ms": 1088
+   "checkedAt": "2026-12-06T14:17:56.010Z",
+   "ms": 1633
   }
  ],
  "listings": [
@@ -830,7 +830,7 @@
    "kind": "lägenhet",
    "title": "Einar Hansens Esplanad 65 B",
    "url": "https://www.deromefastighet.se/lediga-lagenheter/lagenhet/2810-103-1",
-   "image": "https://www.deromefastighet.se/storage/81639625B54DB524F5371755E5975C5A74A0EB0E13B6D4BE298BA2C406CBD6AB/fff60c3de1914be9bb9151dac921722c/jpg/media/c264a904318b475182db6555e3cdd9d8/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
+   "image": "https://www.deromefastighet.se/storage/3E72C1A3B0AB181383D7CC0DD38E9A20C4FB6A33850B5D78EE9A4E79C3D7068D/fff60c3de1914be9bb9151dac921722c/jpg/media/226f31bb4e2f42c7841c9d3ec42e61ee/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
    "lat": 55.61628,
    "lng": 12.98065,
    "firstSeen": "2026-12-04T23:12:51.326Z"
