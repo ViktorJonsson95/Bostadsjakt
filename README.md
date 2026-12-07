@@ -24,6 +24,24 @@ npm run serve           # visar sidan på http://localhost:8080
 
 Skapa `scraper/sources/<id>.js` enligt `_TEMPLATE.md`, testa med `node scraper/test.js <id>` och committa.
 
+## Kopiera annonser själv (webbläsartillägg)
+
+För sajter som inte får hämtas automatiskt, t.ex. HomeQ, finns ett eget tillägg i `extension/`. Du surfar själv, och tillägget läser bara den sida du tittar på när du klickar på knappen.
+
+**Installera (Chrome eller Edge):**
+1. Öppna `chrome://extensions` (Edge: `edge://extensions`).
+2. Slå på **Utvecklarläge**.
+3. Klicka **Läs in okomprimerat tillägg** och välj mappen `extension`.
+4. Fäst tillägget i verktygsfältet via pusselikonen.
+
+**Använda:**
+1. Öppna en annons och klicka på tilläggets knapp.
+2. Kontrollera fälten. Röda fält hittades inte. Klicka **Spara i listan**.
+3. Klicka **Ladda ner JSON** när du samlat några.
+4. På Bostadsjakt: öppna **Egna annonser** under listan och läs in filen. Läser du in en nyare fil uppdateras listan.
+
+Egna annonser märks "Egen" och sparas bara i webbläsaren. De visar sista ansökningsdag, eller att den saknas eller har passerat. De tas aldrig bort automatiskt, men du kan ta bort dem med papperskorgen. Om en sajt tolkas fel kan du lägga till en anpassning i `SITES` i `extension/extract.js`.
+
 ## Publicera på GitHub
 
 1. Skapa ett nytt repo på GitHub och pusha koden.

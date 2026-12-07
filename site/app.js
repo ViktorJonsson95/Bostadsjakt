@@ -2,7 +2,8 @@ import { MANUAL, INTEREST } from './links.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const safe = (u) => (/^https:\/\//i.test(u || '') ? esc(u) : '');
+// Bara riktiga webblänkar (aldrig javascript: m.m.). http tillåts som reserv om en källa saknar https.
+const safe = (u) => (/^https?:\/\//i.test(u || '') ? esc(u) : '');
 const nf = new Intl.NumberFormat('sv-SE');
 const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -18,6 +19,11 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } c
 
 let DATA = { listings: [], sources: [] };
 const srcName = (id) => DATA.sources.find((s) => s.id === id)?.name || id;
+// Egna annonser (kopierade med webbläsartillägget) ligger bara i localStorage.
+store.own ||= [];
+const all = () => [...DATA.listings, ...store.own];
+const isOwn = (l) => l.source === 'egen';
+const srcOf = (l) => (isOwn(l) ? l.siteName || 'Egen' : srcName(l.source));
 
 /* ---------- vyer ---------- */
 const VIEWS = ['annonser', 'koer', 'fler'];
@@ -40,7 +46,7 @@ function filtered() {
   const f = filters();
   const q = (f.q || '').toLowerCase().trim();
   const now = Date.now();
-  let ls = DATA.listings.filter((l) =>
+  let ls = all().filter((l) =>
     (!f.maxRent || (l.rent != null && l.rent <= +f.maxRent)) &&
     (!f.minRooms || (l.rooms != null && l.rooms >= +f.minRooms)) &&
     (!f.minSize || (l.size != null && l.size >= +f.minSize)) &&
@@ -62,32 +68,41 @@ function filtered() {
   return ls.sort(by[store.sort] || by.new);
 }
 const isNew = (l) => Date.now() - new Date(l.firstSeen) < 2 * 864e5;
+// Egna annonser: märk dem och visa sista ansökningsdag (eller att den saknas/passerat).
+function ownTag(l) {
+  if (!isOwn(l)) return '';
+  const d = daysTo(l.deadline);
+  const dl = d == null ? '<span class="tag late">Sista dag saknas</span>'
+    : d < 0 ? '<span class="tag late">Sista dag passerad</span>'
+    : `<span class="tag">Sök senast ${fmtD(l.deadline)}${d <= 2 ? ` (${d ? d + ' d kvar' : 'idag'})` : ''}</span>`;
+  return ` <span class="tag own">Egen</span> ${dl}`;
+}
 const kindTag = (k) => (k && k !== 'lägenhet' ? `<span class="tag k">${esc(k[0].toUpperCase() + k.slice(1))}</span>` : '');
 
 function renderList() {
   const ls = filtered();
-  const total = DATA.listings.filter((l) => !store.hidden[l.id]).length;
+  const total = all().filter((l) => !store.hidden[l.id]).length;
   $('#count').textContent = `${ls.length} lediga lägenheter` + (ls.length !== total ? ` av ${total}` : '');
   $('#list tbody').innerHTML = ls.map((l) => {
     const u = safe(l.url);
     const addr = esc(l.address || l.title || 'Adress saknas');
-    const facts = [l.rooms != null && `${nf.format(l.rooms)} rok`, l.size != null && `${nf.format(l.size)} m²`, l.rent != null && `${nf.format(l.rent)} kr`, esc(l.area), esc(srcName(l.source))].filter(Boolean).join(' · ');
+    const facts = [l.rooms != null && `${nf.format(l.rooms)} rok`, l.size != null && `${nf.format(l.size)} m²`, l.rent != null && `${nf.format(l.rent)} kr`, esc(l.area), esc(srcOf(l))].filter(Boolean).join(' · ');
     return `<tr data-id="${esc(l.id)}" class="${store.hidden[l.id] ? 'hid' : ''}">
       <td class="fav"><button class="ico${store.fav[l.id] ? ' on' : ''}" data-a="fav" aria-label="Spara" title="Spara">${store.fav[l.id] ? '★' : '☆'}</button></td>
-      <td class="ad">${u ? `<a class="addr" href="${u}" target="_blank" rel="noopener">${addr}</a>` : addr}${kindTag(l.kind)}${isNew(l) ? ' <span class="tag new mobnew">Ny</span>' : ''}</td>
+      <td class="ad">${u ? `<a class="addr" href="${u}" target="_blank" rel="noopener">${addr}</a>` : addr}${kindTag(l.kind)}${ownTag(l)}${isNew(l) ? ' <span class="tag new mobnew">Ny</span>' : ''}</td>
       <td class="d">${esc(l.area)}</td>
       <td class="d n">${l.rooms != null ? nf.format(l.rooms) : ''}</td>
       <td class="d n">${l.size != null ? nf.format(l.size) : ''}</td>
       <td class="d n">${l.rent != null ? nf.format(l.rent) + ' kr' : ''}</td>
       <td class="d">${l.moveIn ? fmtD(l.moveIn) : ''}</td>
-      <td class="d">${esc(srcName(l.source))}</td>
+      <td class="d">${esc(srcOf(l))}</td>
       <td class="d">${isNew(l) ? '<span class="tag new">Ny</span>' : `<span class="note">${fmtD(l.firstSeen.slice(0, 10))}</span>`}</td>
       <td class="mob">${facts}</td>
-      <td class="act">${l.lat != null ? `<button class="ico pin${openId === l.id ? ' on' : ''}" data-a="map" aria-expanded="${openId === l.id}" aria-label="Visa på karta" title="Visa på karta">${PIN}</button>` : '<span class="ico pin" aria-hidden="true" style="visibility:hidden">' + PIN + '</span>'}<button class="ico" data-a="hide" title="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}" aria-label="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}">${store.hidden[l.id] ? '↺' : '✕'}</button></td></tr>`;
+      <td class="act">${l.lat != null ? `<button class="ico pin${openId === l.id ? ' on' : ''}" data-a="map" aria-expanded="${openId === l.id}" aria-label="Visa på karta" title="Visa på karta">${PIN}</button>` : '<span class="ico pin" aria-hidden="true" style="visibility:hidden">' + PIN + '</span>'}${isOwn(l) ? '<button class="ico" data-a="del" title="Ta bort egen annons" aria-label="Ta bort egen annons">🗑</button>' : `<button class="ico" data-a="hide" title="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}" aria-label="${store.hidden[l.id] ? 'Visa igen' : 'Dölj'}">${store.hidden[l.id] ? '↺' : '✕'}</button>`}</td></tr>`;
   }).join('');
   const empty = $('#empty');
   empty.classList.toggle('hide', ls.length > 0);
-  empty.textContent = DATA.listings.length ? 'Inga lägenheter matchar filtren.' : 'Inga annonser hämtade än.';
+  empty.textContent = all().length ? 'Inga lägenheter matchar filtren.' : 'Inga annonser hämtade än.';
   if (map) drawMap(ls);
   if (openId) openMini(openId);
 }
@@ -103,7 +118,7 @@ function closeMini() {
 function openMini(id) {
   closeMini();
   const row = [...document.querySelectorAll('#list tbody tr')].find((r) => r.dataset.id === id);
-  const l = DATA.listings.find((x) => x.id === id);
+  const l = all().find((x) => x.id === id);
   if (!row || !l || l.lat == null || !window.L) { openId = null; return; }
   openId = id;
   const btn = row.querySelector('.pin'); btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
@@ -118,13 +133,17 @@ function openMini(id) {
 $('#list').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   if (b.dataset.a === 'big') {
-    const l = DATA.listings.find((x) => x.id === openId);
+    const l = all().find((x) => x.id === openId);
     setView('map');
     setTimeout(() => { map.setView([l.lat, l.lng], 16); markers.get(l.id)?.openPopup(); }, 50);
     return;
   }
   const id = b.closest('tr').dataset.id;
   if (b.dataset.a === 'map') { if (openId === id) { closeMini(); openId = null; } else openMini(id); return; }
+  if (b.dataset.a === 'del') {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Säker?'; return; }
+    store.own = store.own.filter((x) => x.id !== id); ownChanged(); return;
+  }
   const bag = b.dataset.a === 'fav' ? store.fav : store.hidden;
   if (bag[id]) delete bag[id]; else bag[id] = 1;
   save(); renderList();
@@ -143,7 +162,7 @@ const areaOf = (l) => l.area || UNKNOWN;
 store.offAreas ||= {};
 function allAreas() {
   const c = new Map();
-  for (const l of DATA.listings) c.set(areaOf(l), (c.get(areaOf(l)) || 0) + 1);
+  for (const l of all()) c.set(areaOf(l), (c.get(areaOf(l)) || 0) + 1);
   return [...c].sort((a, b) => (a[0] === UNKNOWN) - (b[0] === UNKNOWN) || a[0].localeCompare(b[0], 'sv'));
 }
 function renderAreas() {
@@ -203,7 +222,7 @@ function drawMap(ls) {
   const placed = ls.filter((l) => l.lat != null);
   for (const l of placed) {
     const u = safe(l.url);
-    const html = `<b>${esc(l.address || '')}</b><br>${[l.rooms != null && nf.format(l.rooms) + ' rok', l.size != null && nf.format(l.size) + ' m²', l.rent != null && nf.format(l.rent) + ' kr/mån'].filter(Boolean).join(' · ')}<br><span style="color:#5b6770">${esc(l.area || '')} · ${esc(srcName(l.source))}</span>${u ? `<br><a href="${u}" target="_blank" rel="noopener">Till annonsen ↗</a>` : ''}`;
+    const html = `<b>${esc(l.address || '')}</b><br>${[l.rooms != null && nf.format(l.rooms) + ' rok', l.size != null && nf.format(l.size) + ' m²', l.rent != null && nf.format(l.rent) + ' kr/mån'].filter(Boolean).join(' · ')}<br><span style="color:#5b6770">${esc(l.area || '')} · ${esc(srcOf(l))}</span>${u ? `<br><a href="${u}" target="_blank" rel="noopener">Till annonsen ↗</a>` : ''}`;
     markers.set(l.id, L.circleMarker([l.lat, l.lng], { radius: 8, weight: 2, color: '#fff', fillColor: isNew(l) ? '#b8432f' : '#0b4f6c', fillOpacity: 0.9 }).bindPopup(html).addTo(layer));
   }
   $('#mapNote').textContent = `${placed.length} av ${ls.length} lägenheter kunde placeras på kartan. Röda = nya senaste två dygnen.`;
@@ -218,7 +237,9 @@ function renderSources() {
     <td>${s.ok ? '<span class="ok">✓ OK</span>' : `<span class="bad" title="${esc(s.error)}">✗ Fel vid hämtning</span>`}</td>
     <td class="n">${s.count}</td><td class="note">${s.checkedAt ? ago(s.checkedAt) : ''}</td></tr>`).join('');
   const sel = form.source;
-  sel.innerHTML = '<option value="">Alla</option>' + DATA.sources.filter((s) => s.count).map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.count})</option>`).join('');
+  sel.innerHTML = '<option value="">Alla</option>' + DATA.sources.filter((s) => s.count).map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.count})</option>`).join('') +
+    (store.own.length ? `<option value="egen">Egna annonser (${store.own.length})</option>` : '');
+  sel.value = store.filters?.source || '';
   $('#nsrc').textContent = DATA.sources.length;
 }
 
@@ -268,7 +289,7 @@ $('#qlist').addEventListener('click', (e) => {
   }
 });
 $('#exp').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ app: 'bostadsjakt', v: 1, queues: store.queues, fav: store.fav, hidden: store.hidden }, null, 1)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'bostadsjakt', v: 1, queues: store.queues, fav: store.fav, hidden: store.hidden, own: store.own }, null, 1)], { type: 'application/json' });
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `bostadsjakt-${today()}.json` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
@@ -277,11 +298,64 @@ $('#imp').addEventListener('change', async (e) => {
   try {
     const d = JSON.parse(await file.text());
     if (d.app !== 'bostadsjakt' || !Array.isArray(d.queues)) throw 0;
-    Object.assign(store, { queues: d.queues, fav: d.fav || {}, hidden: d.hidden || {} });
-    save(); renderQueues(); renderList(); $('#bkmsg').textContent = 'Kopian är inläst.';
+    Object.assign(store, { queues: d.queues, fav: d.fav || {}, hidden: d.hidden || {}, own: Array.isArray(d.own) ? d.own : store.own });
+    save(); renderQueues(); ownChanged(); $('#bkmsg').textContent = 'Kopian är inläst.';
   } catch { $('#bkmsg').textContent = 'Filen ser inte ut som en kopia från Bostadsjakt.'; }
   e.target.value = '';
 });
+
+/* ---------- egna annonser (från webbläsartillägget) ---------- */
+function renderOwn() { $('#ownN').textContent = store.own.length; }
+function ownChanged() { save(); renderOwn(); renderSources(); renderAreas(); renderList(); }
+const ownNum = (v) => { const n = Number(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return v !== '' && v != null && Number.isFinite(n) ? n : null; };
+const str = (v) => (v == null || v === '' ? null : String(v));
+$('#ownImp').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (d.app !== 'bostadsjakt-egna' || !Array.isArray(d.items)) throw 0;
+    let added = 0;
+    for (const x of d.items) {
+      const id = 'egen:' + (x.url || x.address);
+      const old = store.own.find((o) => o.id === id);
+      const sameAddr = old && old.address === str(x.address);
+      const l = {
+        id, source: 'egen', siteName: str(x.siteName), kind: 'lägenhet',
+        address: str(x.address), area: str(x.area), city: str(x.city) || 'Malmö',
+        rooms: ownNum(x.rooms), size: ownNum(x.size), rent: ownNum(x.rent), floor: str(x.floor),
+        moveIn: str(x.moveIn), deadline: str(x.deadline), title: str(x.title), url: str(x.url),
+        firstSeen: old?.firstSeen || x.savedAt || new Date().toISOString(),
+        lat: sameAddr ? old.lat : null, lng: sameAddr ? old.lng : null, geo: sameAddr ? old.geo : 0,
+      };
+      if (old) Object.assign(old, l); else { store.own.push(l); added++; }
+    }
+    ownChanged();
+    $('#ownMsg').textContent = `Inläst: ${d.items.length} annonser (${added} nya).`;
+    geocodeOwn();
+  } catch { $('#ownMsg').textContent = 'Filen ser inte ut som en export från Bostadsjakt-tillägget.'; }
+  e.target.value = '';
+});
+$('#ownClear').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Säker?'; return; }
+  store.own = []; ownChanged();
+  b.textContent = 'Ta bort alla'; delete b.dataset.sure; $('#ownMsg').textContent = '';
+});
+// Placera egna annonser på kartan via OpenStreetMaps Nominatim: max 1 anrop/s, en gång per adress.
+let geoBusy = false;
+async function geocodeOwn() {
+  if (geoBusy) return; geoBusy = true;
+  for (const l of store.own.filter((x) => x.lat == null && !x.geo && x.address)) {
+    try {
+      const q = encodeURIComponent(`${l.address}, ${l.city || 'Malmö'}`);
+      const r = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=se&q=${q}`)).json();
+      if (r[0]) { l.lat = +r[0].lat; l.lng = +r[0].lon; }
+    } catch {}
+    l.geo = 1; save(); renderList();
+    await new Promise((res) => setTimeout(res, 1100));
+  }
+  geoBusy = false;
+}
 
 /* ---------- fler sajter ---------- */
 const card = (s) => `<a href="${safe(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)} ↗</b><span>${esc(s.note)}</span></a>`;
@@ -304,9 +378,10 @@ try {
   $('#updated').textContent = 'Kunde inte läsa annonserna.';
 }
 renderSources();
-if (store.filters?.source) form.source.value = store.filters.source;
+renderOwn();
 renderAreas();
 renderList();
 renderQueues();
 syncToggle();
 setView(store.view);
+geocodeOwn();

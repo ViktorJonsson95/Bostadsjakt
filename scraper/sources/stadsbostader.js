@@ -53,7 +53,8 @@ export default {
         const pick = (re) => (info.match(re) || [])[1] || null;
         const moveIn = (spans.find((x) => /^Inflyttning/i.test(x)) || '').replace(/^Inflyttning:?\s*/i, '');
         const href = det.find('a[href]').last().attr('href');
-        const url = abs(href, URL);
+        // Sidan länkar med http://, men minsida.stadsbostader.se fungerar med https.
+        const url = abs(href, URL)?.replace(/^http:\/\//i, 'https://') || null;
         const idm = (href || '').match(/\/id\/([\w-]+)/);
         const malmo = isMalmo(town) || (/^malm[öo]$/i.test(town));
         out.push(listing('stadsbostader', {

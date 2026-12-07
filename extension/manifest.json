@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Bostadsjakt – kopiera annons",
+  "version": "1.0.0",
+  "description": "Kopiera annonsen du tittar på till din Bostadsjakt-lista. Läser bara sidan när du klickar på knappen.",
+  "action": { "default_popup": "popup.html", "default_title": "Kopiera annons till Bostadsjakt" },
+  "permissions": ["activeTab", "scripting", "storage"]
+}

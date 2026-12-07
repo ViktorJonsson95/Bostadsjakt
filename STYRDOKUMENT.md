@@ -32,6 +32,15 @@ Beslutat: en ny Gmail tar emot mejlen, och de läses i GitHub Actions via IMAP.
 - [ ] Bygg källan `epost`. Den läser nya mejl från kända avsändare och sparar bara annonsfälten (adress, hyra, rum, storlek, länk), aldrig namn eller mejltext.
 - Rikshem behövs inte här, eftersom RSS-flödet redan täcker deras lediga lägenheter.
 
+### Webbläsartillägg för egna annonser
+
+Beslutat: ett eget Chrome/Edge-tillägg (`extension/`) där du surfar själv och kopierar en annons med en knapp. Annonserna samlas i en JSON-fil som läses in på sidan och sparas bara i webbläsaren. Annonser utan sista ansökningsdag märks, och de tas aldrig bort automatiskt.
+
+- [x] Tillägg med allmän tolkning (etiketter och textmönster) och popup där fälten kan rättas.
+- [x] Import på sidan under "Egna annonser", med märkningen "Egen", sista dag, kartplacering och borttagning.
+- [ ] Testa på HomeQ och anpassa tolkningen (`SITES` i `extension/extract.js`) efter vad som blir fel.
+- [ ] Anpassa för fler sajter vid behov: Qasa, Sveafastigheter, Boplats Syd.
+
 ### Vitec-källor blockerade på GitHub
 
 Brinova, Trianon och Jyma (och kanske CA Fastigheter) svarar inte från GitHubs servrar, men fungerar från en svensk dator. Gamla annonser ligger kvar tills källan svarar igen.
@@ -45,7 +54,6 @@ Brinova, Trianon och Jyma (och kanske CA Fastigheter) svarar inte från GitHubs 
 - [ ] **Balder** (`scraper/disabled/balder.js`, 5 annonser): läser deras sökmotor med en publik nyckel från sidans kod. Gråzon. Flytta till `scraper/sources/` om det är okej.
 - [ ] **Franshill:** egen sajt, men annonserna kommer från HomeQ. Behåll eller ta bort?
 - [ ] **HomeQ API:** mejla HomeQ och fråga om läsåtkomst till annonser för privat bruk (api.homeq.se/api-docs verkar vara för hyresvärdar).
-- [ ] **Bokmärke för Boplats Syd:** man klickar medan man själv surfar, och annonserna på sidan kopieras till listan. Lågt prioriterat.
 
 ### Kolla igen senare
 

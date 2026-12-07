@@ -85,6 +85,10 @@
   <details class="srcs"><summary>Källor och status</summary>
     <table class="stack" id="srcTable"><thead><tr><th>Hyresvärd</th><th>Status</th><th class="n">Annonser</th><th>Senast kollad</th></tr></thead><tbody></tbody></table>
   </details>
+  <details class="srcs" id="ownBox"><summary>Egna annonser (<span id="ownN">0</span>)</summary>
+    <p class="note">Annonser du kopierat själv med webbläsartillägget, t.ex. från HomeQ. Läs in JSON-filen från tillägget här. Läser du in en nyare fil uppdateras listan. Sparas bara i den här webbläsaren.</p>
+    <div class="acts"><label class="btn">Läs in fil<input type="file" id="ownImp" accept="application/json,.json" hidden></label><button type="button" id="ownClear" class="ghost">Ta bort alla</button><span id="ownMsg" class="note"></span></div>
+  </details>
 </section>
 
 <section id="v-koer" class="hide">
