@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T22:07:05.372Z",
+ "updatedAt": "2026-12-08T05:36:49.228Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 498
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 634
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1027
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1924
   },
   {
    "id": "bostaden",
@@ -25,8 +25,8 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1163
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1142
   },
   {
    "id": "brinova",
@@ -34,8 +34,8 @@
    "url": "https://marknad.brinova.se/ledigt/lagenhet",
    "ok": true,
    "count": 18,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 3241
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 3557
   },
   {
    "id": "cafastigheter",
@@ -43,17 +43,17 @@
    "url": "https://minasidor.cafastigheter.se/ledigt/lagenhet",
    "ok": true,
    "count": 8,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 2470
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 2882
   },
   {
    "id": "derome",
    "name": "Derome Förvaltning",
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
-   "count": 1,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1572
+   "count": 0,
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1173
   },
   {
    "id": "malmsjopersson",
@@ -61,8 +61,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 3249
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 3397
   },
   {
    "id": "franshill",
@@ -70,8 +70,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 3,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 2140
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 2307
   },
   {
    "id": "malmoborg",
@@ -79,8 +79,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 3725
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 2857
   },
   {
    "id": "heimstaden",
@@ -88,8 +88,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 32,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1096
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1134
   },
   {
    "id": "jyma",
@@ -97,8 +97,8 @@
    "url": "https://www.jyma.se/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1242
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 790
   },
   {
    "id": "laris",
@@ -106,8 +106,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 628
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 668
   },
   {
    "id": "limhamnshus",
@@ -115,8 +115,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 836
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 970
   },
   {
    "id": "malmocity",
@@ -124,8 +124,8 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 432
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 504
   },
   {
    "id": "mkb",
@@ -133,8 +133,8 @@
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
    "count": 31,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 914
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1498
   },
   {
    "id": "rikshem",
@@ -142,8 +142,8 @@
    "url": "https://minasidor.rikshem.se/ledigt/lagenhet",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 19320
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 15373
   },
   {
    "id": "salana",
@@ -151,8 +151,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 507
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 745
   },
   {
    "id": "stadsbostader",
@@ -160,8 +160,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 22,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1327
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1817
   },
   {
    "id": "superbygg",
@@ -169,8 +169,8 @@
    "url": "https://www.superbygg.se/lediga-lägenheter/malmö-lägenheter-46707954",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 747
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 839
   },
   {
    "id": "svenskahus",
@@ -178,17 +178,17 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 433
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 152
   },
   {
    "id": "trianon",
    "name": "Trianon",
    "url": "https://minasidor.trianon.se/ledigt/lagenhet",
    "ok": true,
-   "count": 17,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1934
+   "count": 19,
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1941
   },
   {
    "id": "viktoriahem",
@@ -196,8 +196,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 48,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 1605
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1745
   },
   {
    "id": "vitaorn",
@@ -205,11 +205,71 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 6,
-   "checkedAt": "2026-12-07T22:07:05.372Z",
-   "ms": 947
+   "checkedAt": "2026-12-08T05:36:49.228Z",
+   "ms": 1084
   }
  ],
  "listings": [
+  {
+   "id": "trianon:1009-01-1301",
+   "source": "trianon",
+   "address": "Kollegiegatan 6 A",
+   "area": "Hermodsdal",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 54,
+   "rent": 9300,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.trianon.se/ledigt/detalj/id/1009-01-1301",
+   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=c5a157a5-bacc-4348-888e-e0bd0a9e345f&width=415&height=280&crop=True&extension=.png&datechanged=2026-10-15T08%3A52%3A44",
+   "lat": 55.57034,
+   "lng": 13.01974,
+   "firstSeen": "2026-12-08T05:36:49.228Z"
+  },
+  {
+   "id": "trianon:46-184-1201",
+   "source": "trianon",
+   "address": "Munkhättegatan 184",
+   "area": "Lindängen",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 53,
+   "rent": 9237,
+   "floor": null,
+   "moveIn": "2027-03-15",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.trianon.se/ledigt/detalj/id/46-184-1201",
+   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=19933e25-8e90-47c3-9dbd-311b3611e8da&width=415&height=280&crop=True&extension=.jpg&datechanged=2026-10-16T09%3A08%3A41",
+   "lat": 55.55862,
+   "lng": 13.01768,
+   "firstSeen": "2026-12-08T05:36:49.228Z"
+  },
+  {
+   "id": "trianon:46-208-1102",
+   "source": "trianon",
+   "address": "Munkhättegatan 208",
+   "area": "Lindängen",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 57,
+   "rent": 9121,
+   "floor": null,
+   "moveIn": "2027-02-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.trianon.se/ledigt/detalj/id/46-208-1102",
+   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=b6e28b48-9a1a-44f7-bd01-c0080c44cdd2&width=415&height=280&crop=True&extension=.jpg&datechanged=2026-07-30T14%3A30%3A17",
+   "lat": 55.55907,
+   "lng": 13.01942,
+   "firstSeen": "2026-12-08T05:36:49.228Z"
+  },
   {
    "id": "heimstaden:6851221-1301",
    "source": "heimstaden",
@@ -2051,26 +2111,6 @@
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
-   "id": "derome:2810-103-1",
-   "source": "derome",
-   "address": "Einar Hansens Esplanad 65 B",
-   "area": null,
-   "city": "Malmö",
-   "rooms": 2,
-   "size": 52,
-   "rent": 10686,
-   "floor": null,
-   "moveIn": "2027-03-01",
-   "deadline": "2026-12-07",
-   "kind": "lägenhet",
-   "title": "Einar Hansens Esplanad 65 B",
-   "url": "https://www.deromefastighet.se/lediga-lagenheter/lagenhet/2810-103-1",
-   "image": "https://www.deromefastighet.se/storage/BF06B1E3022616E9A8A465970951E1307FEEA932C382C61246496B9491F7B443/fff60c3de1914be9bb9151dac921722c/jpg/media/332024aac2894c8393d201a14fce2b63/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
-   "lat": 55.61628,
-   "lng": 12.98065,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
    "id": "heimstaden:3301100-1802",
    "source": "heimstaden",
    "address": "Ingenjörsgatan 1",
@@ -3068,26 +3108,6 @@
    "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=dbd46171-3615-44ab-9c77-4de2f3ae5dbe&width=415&height=280&crop=True&extension=.jpg&datechanged=2025-12-17T09%3A40%3A20",
    "lat": 55.55937,
    "lng": 12.97362,
-   "firstSeen": "2026-12-04T23:12:51.326Z"
-  },
-  {
-   "id": "trianon:1034-B1203",
-   "source": "trianon",
-   "address": "Snorkelgatan 11 A",
-   "area": "Hyllie",
-   "city": "Malmö",
-   "rooms": 2,
-   "size": 52,
-   "rent": 11715,
-   "floor": null,
-   "moveIn": "2027-01-01",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://minasidor.trianon.se/ledigt/detalj/id/1034-B1203",
-   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=5afb4f2d-8e16-48d5-9321-69e9b1318eab&width=415&height=280&crop=True&extension=.jpg&datechanged=2026-10-14T10%3A47%3A15",
-   "lat": 55.56933,
-   "lng": 12.97749,
    "firstSeen": "2026-12-04T23:12:51.326Z"
   },
   {
