@@ -62,6 +62,7 @@ function filtered() {
     rent: (a, b) => (a.rent ?? 1e9) - (b.rent ?? 1e9),
     rentd: (a, b) => (b.rent ?? -1) - (a.rent ?? -1),
     size: (a, b) => (b.size ?? -1) - (a.size ?? -1),
+    sizea: (a, b) => (a.size ?? 1e9) - (b.size ?? 1e9), // utan storlek hamnar sist
     sqm: (a, b) => (a.rent && a.size ? a.rent / a.size : 1e9) - (b.rent && b.size ? b.rent / b.size : 1e9),
     move: (a, b) => (pd(a.moveIn) || new Date(0)) - (pd(b.moveIn) || new Date(0)),
   };
