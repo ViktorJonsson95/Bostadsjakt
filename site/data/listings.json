@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T21:02:08.462Z",
+ "updatedAt": "2026-12-19T10:37:00.021Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 763
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 709
   },
   {
    "id": "nevsten",
@@ -16,18 +16,17 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1848
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 2228
   },
   {
    "id": "bostaden",
    "name": "Bostaden i Malmö",
    "url": "https://bostaden.se/lediga_lgh.asp",
-   "ok": false,
-   "error": "The operation was aborted due to timeout",
+   "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "lastOk": "2026-12-17T21:05:50.902Z"
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1123
   },
   {
    "id": "brinova",
@@ -35,8 +34,8 @@
    "url": "https://marknad.brinova.se/ledigt/lagenhet",
    "ok": true,
    "count": 16,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 3081
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 3681
   },
   {
    "id": "cafastigheter",
@@ -44,8 +43,8 @@
    "url": "https://minasidor.cafastigheter.se/ledigt/lagenhet",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 2542
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 3487
   },
   {
    "id": "derome",
@@ -53,8 +52,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1353
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1883
   },
   {
    "id": "malmsjopersson",
@@ -62,8 +61,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 3368
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 3651
   },
   {
    "id": "franshill",
@@ -71,8 +70,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1685
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1958
   },
   {
    "id": "malmoborg",
@@ -80,8 +79,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 2834
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 5491
   },
   {
    "id": "heimstaden",
@@ -89,8 +88,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 31,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1028
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1549
   },
   {
    "id": "jyma",
@@ -98,8 +97,8 @@
    "url": "https://www.jyma.se/lediga-lagenheter/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 707
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1128
   },
   {
    "id": "laris",
@@ -107,8 +106,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 842
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 853
   },
   {
    "id": "limhamnshus",
@@ -116,8 +115,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 771
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1013
   },
   {
    "id": "malmocity",
@@ -125,26 +124,26 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 9,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 538
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 789
   },
   {
    "id": "mkb",
    "name": "MKB Fastighet",
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
-   "count": 68,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1603
+   "count": 66,
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 826
   },
   {
    "id": "rikshem",
    "name": "Rikshem",
    "url": "https://minasidor.rikshem.se/ledigt/lagenhet",
    "ok": true,
-   "count": 3,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 12378
+   "count": 4,
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 14049
   },
   {
    "id": "salana",
@@ -152,8 +151,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 569
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 874
   },
   {
    "id": "stadsbostader",
@@ -161,8 +160,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 13,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1499
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 1350
   },
   {
    "id": "superbygg",
@@ -171,7 +170,7 @@
    "ok": false,
    "error": "superbygg: hittar inte menylänken till Malmö-sidan – sidans struktur har ändrats",
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
+   "checkedAt": "2026-12-19T10:37:00.021Z",
    "lastOk": "2026-12-09T18:47:26.811Z"
   },
   {
@@ -180,17 +179,17 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 545
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 139
   },
   {
    "id": "trianon",
    "name": "Trianon",
    "url": "https://minasidor.trianon.se/ledigt/lagenhet",
    "ok": true,
-   "count": 17,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 2172
+   "count": 19,
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 2872
   },
   {
    "id": "viktoriahem",
@@ -198,8 +197,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 43,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 1621
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 2032
   },
   {
    "id": "vitaorn",
@@ -207,11 +206,71 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-18T21:02:08.462Z",
-   "ms": 775
+   "checkedAt": "2026-12-19T10:37:00.021Z",
+   "ms": 922
   }
  ],
  "listings": [
+  {
+   "id": "rikshem:5711-09021602",
+   "source": "rikshem",
+   "address": "Industrigatan 9 B",
+   "area": "Västra Sorgenfri",
+   "city": "Malmö",
+   "rooms": 1,
+   "size": 28,
+   "rent": 5197,
+   "floor": null,
+   "moveIn": null,
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.rikshem.se/ledigt/detalj/id/5711-09021602",
+   "image": null,
+   "lat": 55.59883,
+   "lng": 13.02768,
+   "firstSeen": "2026-12-19T10:37:00.021Z"
+  },
+  {
+   "id": "trianon:1015-01-1701",
+   "source": "trianon",
+   "address": "Docentgatan 1A",
+   "area": "Hermodsdal",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 54,
+   "rent": 8994,
+   "floor": null,
+   "moveIn": "2027-02-15",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.trianon.se/ledigt/detalj/id/1015-01-1701",
+   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=0c8ffda7-0c7c-4748-bfe4-38321b3adeac&width=415&height=280&crop=True&extension=.jpg&datechanged=2026-10-16T08%3A17%3A08",
+   "lat": 55.56623,
+   "lng": 13.02092,
+   "firstSeen": "2026-12-19T10:37:00.021Z"
+  },
+  {
+   "id": "trianon:1833-1203",
+   "source": "trianon",
+   "address": "Gånglåtsvägen 1 F",
+   "area": "Lindängen",
+   "city": "Malmö",
+   "rooms": 3,
+   "size": 70,
+   "rent": 10575,
+   "floor": null,
+   "moveIn": "2027-04-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://minasidor.trianon.se/ledigt/detalj/id/1833-1203",
+   "image": "https://minasidor.trianon.se/Content/ImageUrl?guid=70b1749d-2e0b-4d30-bcc1-74209cf9c07a&width=415&height=280&crop=True&extension=.png&datechanged=2026-12-03T11%3A09%3A01",
+   "lat": 55.55528,
+   "lng": 13.02021,
+   "firstSeen": "2026-12-19T10:37:00.021Z"
+  },
   {
    "id": "brinova:73310074",
    "source": "brinova",
@@ -1967,7 +2026,7 @@
    "kind": "lägenhet",
    "title": "Einar Hansens Esplanad 65 B",
    "url": "https://www.deromefastighet.se/lediga-lagenheter/lagenhet/2810-103-1",
-   "image": "https://www.deromefastighet.se/storage/D8715B9FFD2A7BC7E396E6A39B3BF545C62AB35F3BECE6E2457C04DDF8A13246/fff60c3de1914be9bb9151dac921722c/jpg/media/d8ca30f013764e5d864c89bb166a10a1/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
+   "image": "https://www.deromefastighet.se/storage/745D94423FB48E787DA290FC506BB38B7AC7DBE812B07FBCA0D958E13BEAA154/fff60c3de1914be9bb9151dac921722c/jpg/media/131560e9526d4c9983977d173e3d426b/84bcad5c-194f-4c24-b9c1-fe5432e83b8a.jpg",
    "lat": 55.61628,
    "lng": 12.98065,
    "firstSeen": "2026-12-16T01:00:22.697Z"
@@ -2110,46 +2169,6 @@
    "image": "https://media.homeq.se/apartment_images/65afa859eb334a438b4737cc467d858c.jpeg",
    "lat": 55.58128,
    "lng": 12.93155,
-   "firstSeen": "2026-12-16T01:00:22.697Z"
-  },
-  {
-   "id": "mkb:dammfrivagen-63-c-425-023-01",
-   "source": "mkb",
-   "address": "Dammfrivägen 63C",
-   "area": "Lorensborg",
-   "city": "Malmö",
-   "rooms": 3,
-   "size": 75.8,
-   "rent": 11836,
-   "floor": null,
-   "moveIn": "2027-06-16",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/dammfrivagen-63-c-425-023-01/",
-   "image": "https://www.mkbfastighet.se/cdn-cgi/image/format=auto,width=750,height=498,quality=83/contentassets/f7eda5d0d19b46859ca2ee7af47e2a5a/200094661955/?width=800&format=webp",
-   "lat": 55.586744,
-   "lng": 12.978591999999935,
-   "firstSeen": "2026-12-16T01:00:22.697Z"
-  },
-  {
-   "id": "mkb:styrbordsgatan-2-687-059-01",
-   "source": "mkb",
-   "address": "Styrbordsgatan 2",
-   "area": "Limhamns hamnområde",
-   "city": "Malmö",
-   "rooms": 4,
-   "size": 84.5,
-   "rent": 16254,
-   "floor": null,
-   "moveIn": "2027-04-01",
-   "deadline": null,
-   "kind": "lägenhet",
-   "title": null,
-   "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/styrbordsgatan-2-687-059-01/",
-   "image": "https://www.mkbfastighet.se/cdn-cgi/image/format=auto,width=750,height=498,quality=83/contentassets/a39efd5f9fa249cebd96d9cb27b94d85/200094713488/?width=800&format=webp",
-   "lat": 55.58833,
-   "lng": 12.92935,
    "firstSeen": "2026-12-16T01:00:22.697Z"
   },
   {
