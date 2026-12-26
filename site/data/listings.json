@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T11:33:44.277Z",
+ "updatedAt": "2026-12-26T20:44:42.394Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 572
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 791
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1921
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1824
   },
   {
    "id": "bostaden",
@@ -25,8 +25,8 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1050
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1371
   },
   {
    "id": "brinova",
@@ -34,8 +34,8 @@
    "url": "https://marknad.brinova.se/ledigt/lagenhet",
    "ok": true,
    "count": 12,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 3049
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 3699
   },
   {
    "id": "cafastigheter",
@@ -43,8 +43,8 @@
    "url": "https://minasidor.cafastigheter.se/ledigt/lagenhet",
    "ok": true,
    "count": 9,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 2459
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 3442
   },
   {
    "id": "derome",
@@ -52,8 +52,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1075
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 2284
   },
   {
    "id": "malmsjopersson",
@@ -61,8 +61,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 3403
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 4094
   },
   {
    "id": "franshill",
@@ -70,8 +70,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1312
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1902
   },
   {
    "id": "malmoborg",
@@ -79,8 +79,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 4751
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 3378
   },
   {
    "id": "heimstaden",
@@ -88,8 +88,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 36,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1173
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1584
   },
   {
    "id": "jyma",
@@ -97,8 +97,8 @@
    "url": "https://www.jyma.se/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 700
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1103
   },
   {
    "id": "laris",
@@ -106,8 +106,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 561
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 833
   },
   {
    "id": "limhamnshus",
@@ -115,8 +115,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 730
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 662
   },
   {
    "id": "malmocity",
@@ -124,17 +124,17 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 537
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 974
   },
   {
    "id": "mkb",
    "name": "MKB Fastighet",
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
-   "count": 44,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 758
+   "count": 45,
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 5910
   },
   {
    "id": "rikshem",
@@ -142,8 +142,8 @@
    "url": "https://minasidor.rikshem.se/ledigt/lagenhet",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 24265
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 14844
   },
   {
    "id": "salana",
@@ -151,8 +151,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 626
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 936
   },
   {
    "id": "stadsbostader",
@@ -160,8 +160,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 8,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1018
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 1567
   },
   {
    "id": "superbygg",
@@ -170,7 +170,7 @@
    "ok": false,
    "error": "superbygg: hittar inte menylänken till Malmö-sidan – sidans struktur har ändrats",
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
+   "checkedAt": "2026-12-26T20:44:42.394Z",
    "lastOk": "2026-12-09T18:47:26.811Z"
   },
   {
@@ -179,8 +179,8 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 85
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 699
   },
   {
    "id": "trianon",
@@ -188,8 +188,8 @@
    "url": "https://minasidor.trianon.se/ledigt/lagenhet",
    "ok": true,
    "count": 9,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1841
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 2651
   },
   {
    "id": "viktoriahem",
@@ -197,8 +197,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 32,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1559
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 2192
   },
   {
    "id": "vitaorn",
@@ -206,11 +206,31 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-26T11:33:44.277Z",
-   "ms": 1041
+   "checkedAt": "2026-12-26T20:44:42.394Z",
+   "ms": 865
   }
  ],
  "listings": [
+  {
+   "id": "mkb:augustenborgsgatan-7-b-705-008-01",
+   "source": "mkb",
+   "address": "Augustenborgsgatan 7 B",
+   "area": "Augustenborg",
+   "city": "Malmö",
+   "rooms": 2,
+   "size": 56.1,
+   "rent": 8572,
+   "floor": null,
+   "moveIn": "2027-04-01",
+   "deadline": null,
+   "kind": "lägenhet",
+   "title": null,
+   "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/augustenborgsgatan-7-b-705-008-01/",
+   "image": "https://www.mkbfastighet.se/cdn-cgi/image/format=auto,width=750,height=498,quality=83/contentassets/7b9d44d07dbf48509ad56a2424e9703e/200095006572/?width=1000&format=webp",
+   "lat": 55.58116,
+   "lng": 13.02337,
+   "firstSeen": "2026-12-26T20:44:42.394Z"
+  },
   {
    "id": "brinova:73710235",
    "source": "brinova",
