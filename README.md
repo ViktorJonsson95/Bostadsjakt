@@ -2,6 +2,8 @@
 
 Samlar lediga hyreslägenheter i Malmö från hyresvärdarnas egna webbplatser och visar dem i en lista eller på en karta. Sidan har också en kölista, där var och en håller koll på sina egna bostadsköer. Listan sparas bara i besökarens egen webbläsare.
 
+![Lediga lägenheter i Malmö med lista och karta](docs/portfolio-preview.webp)
+
 ## Så funkar det
 
 - `scraper/sources/*.js`: en hämtare per hyresvärd. Var och en returnerar annonser i ett gemensamt format (se `scraper/lib.js` och `scraper/sources/_TEMPLATE.md`).
