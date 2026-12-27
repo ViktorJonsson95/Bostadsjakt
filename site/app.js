@@ -310,13 +310,9 @@ function renderOwn() { $('#ownN').textContent = store.own.length; }
 function ownChanged() { save(); renderOwn(); renderSources(); renderAreas(); renderList(); }
 const ownNum = (v) => { const n = Number(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return v !== '' && v != null && Number.isFinite(n) ? n : null; };
 const str = (v) => (v == null || v === '' ? null : String(v));
-$('#ownImp').addEventListener('change', async (e) => {
-  const file = e.target.files[0]; if (!file) return;
-  try {
-    const d = JSON.parse(await file.text());
-    if (d.app !== 'bostadsjakt-egna' || !Array.isArray(d.items)) throw 0;
+function importOwn(items) {
     let added = 0;
-    for (const x of d.items) {
+    for (const x of items) {
       const id = 'egen:' + (x.url || x.address);
       const old = store.own.find((o) => o.id === id);
       const sameAddr = old && old.address === str(x.address);
@@ -331,6 +327,14 @@ $('#ownImp').addEventListener('change', async (e) => {
       if (old) Object.assign(old, l); else { store.own.push(l); added++; }
     }
     ownChanged();
+    return added;
+}
+$('#ownImp').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (d.app !== 'bostadsjakt-egna' || !Array.isArray(d.items)) throw 0;
+    const added = importOwn(d.items);
     $('#ownMsg').textContent = `Inläst: ${d.items.length} annonser (${added} nya).`;
     geocodeOwn();
   } catch { $('#ownMsg').textContent = 'Filen ser inte ut som en export från Bostadsjakt-tillägget.'; }
@@ -386,3 +390,62 @@ renderQueues();
 syncToggle();
 setView(store.view);
 geocodeOwn();
+
+const mailKey = 'bostadsjakt.homeq.connection';
+let mailRequest;
+async function syncMail(repo, token) {
+  mailRequest?.abort();
+  mailRequest = new AbortController();
+  const status = $('#mailStatus');
+  if (!/^[\w-]+\/[\w.-]+$/.test(repo)) {
+    status.textContent = 'Ange repot som ägare/repo.';
+    return;
+  }
+  status.textContent = 'Hämtar HomeQ-annonser…';
+  try {
+    const res = await fetch('https://api.github.com/repos/' + repo + '/contents/homeq.json', {
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' },
+      cache: 'no-store', redirect: 'error', signal: mailRequest.signal,
+    });
+    if (!res.ok) throw new Error('GitHub svarade ' + res.status + '. Kontrollera repo, lästoken och att homeq.json finns.');
+    const feed = await res.json();
+    if (!feed.items || typeof feed.items !== 'object' || Array.isArray(feed.items)) throw new Error('Ogiltigt mejlflöde.');
+    store.homeqSeen ||= {};
+    const incoming = [];
+    for (const [id, item] of Object.entries(feed.items)) {
+      if (!/^\d+$/.test(id) || !item || typeof item.url !== 'string') continue;
+      const url = new URL(item.url);
+      if (url.origin !== 'https://www.homeq.se' || !new RegExp('^/lagenhet/' + id + '(?:-|/|$)').test(url.pathname)) continue;
+      const cleanUrl = url.origin + url.pathname;
+      if (store.homeqSeen[id] && !store.own.some(x => x.url === cleanUrl)) continue;
+      incoming.push({ ...item, url: cleanUrl, siteName: 'HomeQ' });
+      store.homeqSeen[id] = true;
+    }
+    const added = importOwn(incoming);
+    localStorage.setItem(mailKey, JSON.stringify({ repo, token }));
+    $('#mailRepo').value = repo;
+    $('#mailToken').value = '';
+    status.textContent = 'HomeQ synkat. ' + added + ' nya annonser.';
+    geocodeOwn();
+  } catch (error) {
+    if (error.name !== 'AbortError') status.textContent = 'Synkningen misslyckades. ' + error.message;
+  }
+}
+$('#mailForm').addEventListener('submit', event => {
+  event.preventDefault();
+  syncMail($('#mailRepo').value.trim(), $('#mailToken').value.trim());
+});
+$('#mailOff').addEventListener('click', () => {
+  mailRequest?.abort();
+  localStorage.removeItem(mailKey);
+  $('#mailForm').reset();
+  $('#mailStatus').textContent = 'HomeQ frånkopplat.';
+});
+function refreshMail() {
+  if (document.hidden) return;
+  const connection = JSON.parse(localStorage.getItem(mailKey) || 'null');
+  if (connection) syncMail(connection.repo, connection.token);
+}
+refreshMail();
+setInterval(refreshMail, 15 * 60 * 1000);
+document.addEventListener('visibilitychange', refreshMail);

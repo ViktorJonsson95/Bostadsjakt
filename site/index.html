@@ -87,7 +87,17 @@
     <table class="stack" id="srcTable"><thead><tr><th>Hyresvärd</th><th>Status</th><th class="n">Annonser</th><th>Senast kollad</th></tr></thead><tbody></tbody></table>
   </details>
   <details class="srcs" id="ownBox"><summary>Egna annonser (<span id="ownN">0</span>)</summary>
-    <p class="note">Annonser du kopierat själv med webbläsartillägget, t.ex. från HomeQ. Läs in JSON-filen från tillägget här. Läser du in en nyare fil uppdateras listan. Sparas bara i den här webbläsaren.</p>
+    <details><summary>Koppla HomeQ-mejl</summary>
+      <form id="mailForm">
+        <label>Privat GitHub-repo <input id="mailRepo" value="ViktorJonsson95/bostadsjakt-mejl" required></label>
+        <label>Lästoken <input id="mailToken" type="password" required autocomplete="off"></label>
+        <button>Koppla och synka</button>
+        <button type="button" id="mailOff">Koppla från</button>
+      </form>
+      <p class="note"><a href="https://github.com/settings/personal-access-tokens/new?name=Bostadsjakt&amp;contents=read" target="_blank" rel="noopener">Skapa lästoken på GitHub</a>. Välj endast ditt bevakningsrepo och ge Contents läsrättighet. Kopplingen sparas i den här webbläsaren.</p>
+    </details>
+    <p id="mailStatus" class="note" role="status"></p>
+    <p class="note">Du kan också importera annonser från tillägget med en JSON-fil.</p>
     <div class="acts"><label class="btn">Läs in fil<input type="file" id="ownImp" accept="application/json,.json" hidden></label><button type="button" id="ownClear" class="ghost">Ta bort alla</button><span id="ownMsg" class="note"></span></div>
   </details>
 </section>
