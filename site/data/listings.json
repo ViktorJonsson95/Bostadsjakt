@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T12:57:21.654Z",
+ "updatedAt": "2026-12-31T22:35:41.473Z",
  "sources": [
   {
    "id": "hornstenen",
@@ -7,8 +7,8 @@
    "url": "https://www.fastighet.net/www/hornstenen",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 879
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 485
   },
   {
    "id": "nevsten",
@@ -16,8 +16,8 @@
    "url": "https://nevsten.com/lediga-lagenheter/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 2049
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 2054
   },
   {
    "id": "bostaden",
@@ -25,8 +25,8 @@
    "url": "https://bostaden.se/lediga_lgh.asp",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1290
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 892
   },
   {
    "id": "brinova",
@@ -34,8 +34,8 @@
    "url": "https://marknad.brinova.se/ledigt/lagenhet",
    "ok": true,
    "count": 14,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 3984
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 2784
   },
   {
    "id": "cafastigheter",
@@ -43,8 +43,8 @@
    "url": "https://minasidor.cafastigheter.se/ledigt/lagenhet",
    "ok": true,
    "count": 9,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 3224
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 2621
   },
   {
    "id": "derome",
@@ -52,8 +52,8 @@
    "url": "https://www.deromefastighet.se/hyr-bostad/sok-ledigt/lediga-lagenheter",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1539
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1529
   },
   {
    "id": "malmsjopersson",
@@ -61,8 +61,8 @@
    "url": "https://fabmp.se/lediga-objekt/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 3852
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 3249
   },
   {
    "id": "franshill",
@@ -70,8 +70,8 @@
    "url": "https://www.franshill.se/hyresledigt/lagenhet/",
    "ok": true,
    "count": 3,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 2628
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1211
   },
   {
    "id": "malmoborg",
@@ -79,8 +79,8 @@
    "url": "https://malmoborg.se/lediga-lagenheter/",
    "ok": true,
    "count": 6,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 6098
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 6800
   },
   {
    "id": "heimstaden",
@@ -88,8 +88,8 @@
    "url": "https://heimstaden.com/se/sok-lagenhet/?text=Malm%C3%B6%2C%20Sverige&google_place_id=ChIJ_5HEdKUFU0YR5YhIvd8FqdM&google_place_type=locality&google_place_name=Malm%C3%B6&search_version=1.5",
    "ok": true,
    "count": 26,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1401
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1144
   },
   {
    "id": "jyma",
@@ -97,8 +97,8 @@
    "url": "https://www.jyma.se/lediga-lagenheter/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1031
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 860
   },
   {
    "id": "laris",
@@ -106,8 +106,8 @@
    "url": "https://laris.se/lediga-lagenheter",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 862
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 623
   },
   {
    "id": "limhamnshus",
@@ -115,8 +115,8 @@
    "url": "https://limhamn.com/lediga-boenden/",
    "ok": true,
    "count": 1,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 726
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 912
   },
   {
    "id": "malmocity",
@@ -124,8 +124,8 @@
    "url": "https://www.malmocityfastigheter.se/uthyrning/bostader",
    "ok": true,
    "count": 10,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 736
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 663
   },
   {
    "id": "mkb",
@@ -133,8 +133,8 @@
    "url": "https://www.mkbfastighet.se/vill-hyra/lediga-lagenheter/",
    "ok": true,
    "count": 36,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1180
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1081
   },
   {
    "id": "rikshem",
@@ -142,8 +142,8 @@
    "url": "https://minasidor.rikshem.se/ledigt/lagenhet",
    "ok": true,
    "count": 2,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 18921
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 20669
   },
   {
    "id": "salana",
@@ -151,8 +151,8 @@
    "url": "https://salana.se/objekt/",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 902
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 583
   },
   {
    "id": "stadsbostader",
@@ -160,8 +160,8 @@
    "url": "https://www.stadsbostader.se/sok-boende/lediga-bostader/",
    "ok": true,
    "count": 9,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 1867
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1309
   },
   {
    "id": "superbygg",
@@ -170,7 +170,7 @@
    "ok": false,
    "error": "superbygg: hittar inte menylänken till Malmö-sidan – sidans struktur har ändrats",
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
+   "checkedAt": "2026-12-31T22:35:41.473Z",
    "lastOk": "2026-12-09T18:47:26.811Z"
   },
   {
@@ -179,8 +179,8 @@
    "url": "https://www.svenskahus.se/bostader/lediga-bostader",
    "ok": true,
    "count": 0,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 773
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 265
   },
   {
    "id": "trianon",
@@ -188,8 +188,8 @@
    "url": "https://minasidor.trianon.se/ledigt/lagenhet",
    "ok": true,
    "count": 11,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 2466
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 2144
   },
   {
    "id": "viktoriahem",
@@ -197,8 +197,8 @@
    "url": "https://www.victoriahem.se/sok-ledigt/ledigt-just-nu/",
    "ok": true,
    "count": 20,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 2268
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 1524
   },
   {
    "id": "vitaorn",
@@ -206,8 +206,8 @@
    "url": "https://vitaorn.se/lediga-objekt/",
    "ok": true,
    "count": 5,
-   "checkedAt": "2026-12-31T12:57:21.654Z",
-   "ms": 945
+   "checkedAt": "2026-12-31T22:35:41.473Z",
+   "ms": 948
   }
  ],
  "listings": [
